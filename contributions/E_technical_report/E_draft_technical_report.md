@@ -68,7 +68,7 @@ Optional if space allows: `outputs/figures/shap_importance.png`.
 2. Probability ranking is the main strategy; exposure ranking is an alternative for a different goal.
 3. The review queue (by rank) and the label threshold (F2) are separate operating points.
 4. Lean is reported as equivalent and as a cheaper option, not as the recommended model, because the proposal fixed Full before results were seen.
-5. Sex is excluded by law; age, family and occupation by a pre-set data-minimisation rule. `audit/AUDIT.md` holds the evidence and the checked legal sources.
+5. Sex is excluded by law; age, family and occupation by a pre-set data-minimisation rule. `docs/personal_attribute_audit.md` holds the evidence and the checked legal sources.
 
 **What the report must not claim** (see Member C, Section 8): prevented defaults, savings, automatic approval, Lean as a backup without external data, Full being better than Lean, or a fair model rather than a fairer one.
 
@@ -79,7 +79,7 @@ Optional if space allows: `outputs/figures/shap_importance.png`.
 The assignment requires the group to state **why** AI was used, **what** for, **which** AI, and **where** generated content appears, and to confirm intellectual ownership. Fill in the bracketed items from your own records, and do not sign the final statement until every member has reviewed and can explain the work.
 
 - **Why:** To help implement and verify a reproducible data-engineering and modelling pipeline across seven tables, test the use of personal attributes, check legal sources, and draft structured analysis notes for the business, risk and report sections.
-- **What:** Code for data preparation, feature engineering, modelling, calibration, SHAP, evaluation and the attribute audit (`pipeline.py`, `src/`, `audit.py`, `verify_outputs.py`, `tests/`); verification checks; and first drafts of the analysis documents in `outputs/`, which members then reviewed and edited. [Add other uses, such as slide drafting or proofreading.]
+- **What:** Code for data preparation, feature engineering, modelling, calibration, SHAP, evaluation and the attribute audit (`code/pipeline.py`, `code/src/`, `code/audit.py`, `code/verify_outputs.py`, `code/tests/`); verification checks; and first drafts of the analysis documents in `outputs/`, which members then reviewed and edited. [Add other uses, such as slide drafting or proofreading.]
 - **Which:** OpenAI Codex desktop app; ChatGPT for the earlier proposal discussion. [Confirm product and model names from your session records; more than one model was used across sessions.]
 - **Where:** The submitted Python code was written with AI assistance and run locally on the supplied data to produce `predictions.csv` and the figures. [List the report sections and slides that keep AI-drafted text, and how members changed them.]
 - **Ownership:** [To be confirmed by all members after review:] We have reviewed, tested and understood the submitted code, methods, results and recommendations, and we take intellectual ownership of this work.

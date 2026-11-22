@@ -12,7 +12,7 @@ Asteria lends unsecured credit to applicants with varied financial backgrounds, 
 
 **Our offer:** a calibrated risk score that ranks applicants so that Asteria's limited extra-review capacity goes to those most likely to struggle. The score supports human decisions; it does not approve or decline anyone, and every applicant still goes through Asteria's standard credit and affordability checks, which UK lenders must carry out before lending ([FCA](https://www.fca.org.uk/firms/consumer-credit-sales-and-advice)).
 
-**Built to be lawful from the start.** The score uses financial and repayment information only. Sex is excluded because UK equality law gives no basis for using it in credit; age, family and occupation are excluded because our tests showed they added nothing. This is a selling point for a lender facing FCA scrutiny of AI (see Member D and `audit/AUDIT.md`).
+**Built to be lawful from the start.** The score uses financial and repayment information only. Sex is excluded because UK equality law gives no basis for using it in credit; age, family and occupation are excluded because our tests showed they added nothing. This is a selling point for a lender facing FCA scrutiny of AI (see Member D and `docs/personal_attribute_audit.md`).
 
 **Headline evidence (holdout):** reviewing the 20% of applicants with the highest scores finds **222 of 436 difficulty cases (50.9%)**; a random 20% would find about 87. Queue precision is 20.6%, 2.55 times the base rate.
 
@@ -100,7 +100,7 @@ Paired bootstrap on the holdout (2,000 resamples):
 
 ## 5. Personal attributes: what fairness costs and buys
 
-Full details are in `audit/AUDIT.md`; the business-level summary is:
+Full details are in `docs/personal_attribute_audit.md`; the business-level summary is:
 
 | | Using all attributes | Final model |
 |---|---:|---:|

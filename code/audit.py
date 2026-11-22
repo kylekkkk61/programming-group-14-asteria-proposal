@@ -28,6 +28,7 @@ from catboost import CatBoostClassifier
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 from src.features import lean_columns, model_columns, EXCLUDED_FROM_MODELS, ID
+from src.paths import OUTPUTS, Layout
 from src.modelling import (SEED, prepare, tune, make_model, score, best_threshold,
                            fit_calibrator, calibrated)
 
@@ -109,16 +110,16 @@ def bootstrap(y, ids, gender, scores, baseline, reps, seed=2026):
 
 
 def main(args):
-    src = Path(args.outputs); out = src / 'audit'; out.mkdir(exist_ok=True)
-    x = pd.read_parquet(src / 'development_features.parquet'); y = x.pop('TARGET'); raw = x.copy()
+    src = Layout(args.outputs).make(); out = src.audit
+    x = pd.read_parquet(src.features / 'development_features.parquet'); y = x.pop('TARGET'); raw = x.copy()
     cats = list(x.select_dtypes(exclude='number').columns); x = prepare(x, cats)
     fit_cal, hold = train_test_split(np.arange(len(x)), test_size=.2, stratify=y, random_state=SEED)
     fit, cal = train_test_split(fit_cal, test_size=.25, stratify=y.iloc[fit_cal], random_state=SEED)
-    saved = pd.read_csv(src / 'partitions.csv').set_index(ID).partition.reindex(x.index)
+    saved = pd.read_csv(src.features / 'partitions.csv').set_index(ID).partition.reindex(x.index)
     for name, idx in [('fit', fit), ('calibration', cal), ('holdout', hold)]:
         if not saved.iloc[idx].eq(name).all():
             raise ValueError('Partitions differ from the reported run')
-    config = json.loads((src / 'selected_parameters.json').read_text())['catboost_full']
+    config = json.loads((src.models / 'selected_parameters.json').read_text())['catboost_full']
     everything = list(x.columns); policy = model_columns(everything); lean = lean_columns(policy)
     drop = lambda cols, removed: [c for c in cols if c not in removed]
     add = lambda cols, extra: [c for c in everything if c in cols or c in extra]
@@ -136,7 +137,7 @@ def main(args):
     y_hold = y.iloc[hold].to_numpy(); ids = x.index[hold].to_numpy(); frame = raw.iloc[hold]
     gender = frame.CODE_GENDER.to_numpy()
     metrics, groups, folds, scores, models = [], [], {}, {}, {}
-    saved_policy = pd.read_csv(src / 'holdout_catboost_full.csv').set_index(ID).reindex(frame.index)
+    saved_policy = pd.read_csv(src.predictions / 'holdout_catboost_full.csv').set_index(ID).reindex(frame.index)
     for label, cols in variants.items():
         print(f'{label}: {len(cols)} features', flush=True)
         _, cv = tune('catboost', x.iloc[fit][cols], y.iloc[fit], [config], args.threads, label, out)
@@ -148,7 +149,7 @@ def main(args):
         raw_p = model.predict_proba(x.iloc[hold][cols])[:, 1]; p = calibrated(calibrator, raw_p)
         if label == 'policy':
             # The policy variant must reproduce the submitted model exactly.
-            if list(cols) != joblib.load(src / 'catboost_full.joblib')['columns']:
+            if list(cols) != joblib.load(src.models / 'catboost_full.joblib')['columns']:
                 raise ValueError('Submitted model does not use the current feature policy; rerun pipeline.py')
             np.testing.assert_allclose(raw_p, saved_policy.raw_probability, rtol=1e-9, atol=1e-12)
         scores[label] = p; models[label] = (model, cols)
@@ -214,7 +215,7 @@ def main(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--outputs', default='outputs')
+    parser.add_argument('--outputs', default=str(OUTPUTS))
     parser.add_argument('--threads', type=int, default=4)
     parser.add_argument('--reps', type=int, default=2000)
     main(parser.parse_args())

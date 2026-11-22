@@ -15,20 +15,20 @@ def save(fig,path):
 
 
 def eda(x,y,quality,columns,out):
-    quality.to_csv(out/'data_quality.csv',index=False)
-    columns.to_csv(out/'raw_column_profile.csv',index=False)
+    quality.to_csv(out.tables/'data_quality.csv',index=False)
+    columns.to_csv(out.tables/'raw_column_profile.csv',index=False)
     missing=x.isna().mean().sort_values(ascending=False)
-    pd.DataFrame({'missing_fraction':missing,'distinct':x.nunique()}).to_csv(out/'feature_profile.csv')
+    pd.DataFrame({'missing_fraction':missing,'distinct':x.nunique()}).to_csv(out.tables/'feature_profile.csv')
     fig,axes=plt.subplots(1,2,figsize=(11,4))
     y.value_counts().sort_index().plot.bar(ax=axes[0],color=['#315c78','#d89042'])
     axes[0].set(title=f'Development labels (difficulty rate {y.mean():.2%})',xlabel='TARGET',ylabel='Applicants')
     for value in [0,1]:
         axes[1].hist(x.loc[y==value,'AGE_YEARS'].dropna(),bins=25,density=True,alpha=.55,label=f'TARGET={value}')
     axes[1].set(xlabel='Age (years)',ylabel='Density',title='Age distribution by observed outcome'); axes[1].legend()
-    save(fig,out/'figures'/'eda.png')
+    save(fig,out.figures/'eda.png')
     fig,ax=plt.subplots(figsize=(10,6)); missing.head(15).sort_values().plot.barh(ax=ax,color='#315c78')
     ax.set(xlabel='Missing fraction',title='Features with the most missing values')
-    save(fig,out/'figures'/'missingness.png')
+    save(fig,out.figures/'missingness.png')
 
 
 def evaluation_figures(y,predictions,thresholds,out):
@@ -42,18 +42,18 @@ def evaluation_figures(y,predictions,thresholds,out):
     for ax,title,xlabel,ylabel in zip(axes,['Holdout precision-recall','Holdout ROC','Holdout calibration'],
         ['Recall','False positive rate','Mean predicted probability'],['Precision','True positive rate','Observed frequency']):
         ax.set(title=title,xlabel=xlabel,ylabel=ylabel);ax.legend(fontsize=8)
-    save(fig,out/'figures'/'evaluation.png')
+    save(fig,out.figures/'evaluation.png')
     raw,p=predictions['catboost_full']
     fig,ax=plt.subplots(figsize=(5,4)); cm=confusion_matrix(y,p>=thresholds['catboost_full'])
     ax.imshow(cm,cmap='Blues')
     for (i,j),v in np.ndenumerate(cm): ax.text(j,i,str(v),ha='center',va='center')
     ax.set(xticks=[0,1],yticks=[0,1],xlabel='Predicted TARGET',ylabel='Actual TARGET',title='Full CatBoost: holdout confusion matrix')
-    save(fig,out/'figures'/'confusion_matrix.png')
+    save(fig,out.figures/'confusion_matrix.png')
     fig,ax=plt.subplots(figsize=(5,4))
     for name,pp in [('Raw',raw),('Sigmoid calibrated',p)]:
         obs,est=calibration_curve(y,pp,n_bins=10,strategy='quantile');ax.plot(est,obs,'o-',label=name)
     ax.plot([0,1],[0,1],'--',color='gray');ax.set(xlabel='Predicted probability',ylabel='Observed frequency',title='Full CatBoost calibration');ax.legend()
-    save(fig,out/'figures'/'calibration.png')
+    save(fig,out.figures/'calibration.png')
 
 
 def explanations(model,x,out,threads):
@@ -62,12 +62,12 @@ def explanations(model,x,out,threads):
     shap=model.get_feature_importance(Pool(sample,cat_features=model.get_cat_feature_indices()),type='ShapValues',thread_count=threads)
     raw=model.predict(sample,prediction_type='RawFormulaVal')
     np.testing.assert_allclose(shap.sum(axis=1),raw,atol=1e-6)
-    pd.DataFrame(shap[:,:-1],columns=x.columns,index=sample.index).to_parquet(out/'shap_values.parquet')
+    pd.DataFrame(shap[:,:-1],columns=x.columns,index=sample.index).to_parquet(out.tables/'shap_values.parquet')
     importance=pd.Series(np.abs(shap[:,:-1]).mean(axis=0),index=x.columns).sort_values(ascending=False)
-    importance.rename('mean_absolute_shap_log_odds').to_csv(out/'shap_importance.csv')
+    importance.rename('mean_absolute_shap_log_odds').to_csv(out.tables/'shap_importance.csv')
     fig,ax=plt.subplots(figsize=(11,7));importance.head(20).sort_values().plot.barh(ax=ax,color='#315c78')
     ax.set(xlabel='Mean absolute SHAP (raw model log-odds)',title=f'Full CatBoost: {len(sample)} holdout applicants')
-    save(fig,out/'figures'/'shap_importance.png')
+    save(fig,out.figures/'shap_importance.png')
     top=importance.head(12).index
     fig,ax=plt.subplots(figsize=(11,6));rng=np.random.default_rng(2026)
     for i,c in enumerate(reversed(top)):
@@ -75,9 +75,9 @@ def explanations(model,x,out,threads):
         color=values.rank(pct=True).fillna(.5)
         ax.scatter(v,i+rng.normal(0,.09,len(v)),c=color,cmap='coolwarm',s=8,alpha=.6,vmin=0,vmax=1)
     ax.set(yticks=range(len(top)),yticklabels=list(reversed(top)),xlabel='SHAP contribution to raw log-odds',title='SHAP distribution (numeric: blue = low, red = high; categorical/missing = grey)')
-    ax.axvline(0,color='gray',lw=.8);save(fig,out/'figures'/'shap_distribution.png')
+    ax.axvline(0,color='gray',lw=.8);save(fig,out.figures/'shap_distribution.png')
     sources=importance.groupby([c.split('__')[0].split('_')[0] if '__' in c else 'APPLICATION' for c in importance.index]).sum()
-    sources.rename('sum_mean_absolute_shap').to_csv(out/'shap_by_source.csv')
+    sources.rename('sum_mean_absolute_shap').to_csv(out.tables/'shap_by_source.csv')
 
 
 def review_figure(reviews,out):
@@ -89,19 +89,19 @@ def review_figure(reviews,out):
     for ax in axes: ax.set(xlabel='Review capacity');ax.legend()
     axes[0].set(ylabel='Difficulty cases captured',title='Holdout case coverage')
     axes[1].set(ylabel='Difficulty-associated credit captured',title='Credit exposure coverage (not loss)')
-    save(fig,out/'figures'/'review_capacity.png')
+    save(fig,out.figures/'review_capacity.png')
 
 
 def write_results(out):
     """Produce an English handoff from measured outputs, never proposal estimates."""
-    manifest=json.loads((out/'run_manifest.json').read_text())
-    metrics=pd.read_csv(out/'metrics.csv')
+    manifest=json.loads((out.run/'run_manifest.json').read_text())
+    metrics=pd.read_csv(out.tables/'metrics.csv')
     held=metrics.loc[metrics.phase.eq('holdout_calibrated_f2')].set_index('model')
-    reviews=pd.read_csv(out/'review_strategies.csv')
-    cv=pd.read_csv(out/'cross_validation.csv')
-    shap=pd.read_csv(out/'shap_importance.csv',index_col=0).iloc[:,0]
-    quality=pd.read_csv(out/'data_quality.csv')
-    pred=pd.read_csv(out/'predictions.csv')
+    reviews=pd.read_csv(out.tables/'review_strategies.csv')
+    cv=pd.read_csv(out.tables/'cross_validation.csv')
+    shap=pd.read_csv(out.tables/'shap_importance.csv',index_col=0).iloc[:,0]
+    quality=pd.read_csv(out.tables/'data_quality.csv')
+    pred=pd.read_csv(out.predictions/'predictions.csv')
     def table(headers,rows):
         return '\n'.join(['| '+' | '.join(headers)+' |','|'+'|'.join(['---']*len(headers))+'|']+
                          ['| '+' | '.join(map(str,row))+' |' for row in rows])
@@ -134,13 +134,13 @@ Predict the dataset-defined repayment difficulty outcome and prioritise human re
 - Development applicants: {manifest['rows']['development']:,}; evaluation applicants: {manifest['rows']['evaluation']:,}; development difficulty rate: {manifest['positive_rate']:.2%}.
 - Full feature count: {manifest['full_features']:,}; Lean feature count: {manifest['lean_features']:,}. Full uses all seven tables. Lean uses current applications, previous applications and instalments only; it still includes the application's external scores and bureau enquiry counts.
 - All features preserve one row per applicant. Bureau history is aggregated to account level before applicant aggregation. No applicant IDs or TARGET are used as predictors.
-- {len(manifest['excluded_from_models'])} personal attributes are kept for outcome monitoring only and are not used by any model: {', '.join(manifest['excluded_from_models'])}. Sex is excluded because it has no lawful basis as a credit-scoring input under the Equality Act 2010; age, family and occupation fields are excluded under data minimisation because they gave no consistent cross-validated gain. See `audit/AUDIT.md` for the tests behind this policy.
+- {len(manifest['excluded_from_models'])} personal attributes are kept for outcome monitoring only and are not used by any model: {', '.join(manifest['excluded_from_models'])}. Sex is excluded because it has no lawful basis as a credit-scoring input under the Equality Act 2010; age, family and occupation fields are excluded under data minimisation because they gave no consistent cross-validated gain. See `../docs/personal_attribute_audit.md` for the tests behind this policy.
 - Split instalment payments are consolidated using exact source-decimal arithmetic before calculating arrears; no currency rounding or arbitrary forgiveness threshold is applied. Undefined ratios remain missing; employment sentinel values become missing with an indicator. Histories without previous-application parent rows are retained via their own validated applicant ID.
 - Three development bureau records with post-application update dates are excluded. Dates with uncertain realised-outcome availability are omitted or masked; future scheduled contractual dates are distinguished from realised future events.
 
 {missing_text}
 
-The raw dictionary and feature-level definitions are in `feature_dictionary.csv`; audit evidence is in `data_quality.csv`, `raw_column_profile.csv` and `feature_profile.csv`. The dictionary defines TARGET with unspecified X/Y timing parameters, so it must not be renamed as a specific 90-day default or a loss event.
+The raw dictionary and feature-level definitions are in `tables/feature_dictionary.csv`; audit evidence is in `tables/data_quality.csv`, `tables/raw_column_profile.csv` and `tables/feature_profile.csv`. The dictionary defines TARGET with unspecified X/Y timing parameters, so it must not be renamed as a specific 90-day default or a loss event.
 
 ## Validation and selection
 
@@ -162,7 +162,7 @@ Full-minus-Lean holdout AP difference: **{full.pr_auc_ap-lean.pr_auc_ap:+.4f}**.
 
 {calibration}
 
-Lower Brier is better. Calibration is assessed rather than assumed to help. See `figures/calibration.png` for reliability curves and `metrics.csv` for log loss and uncalibrated/0.5-threshold comparisons. Calibration uses an independent sigmoid on log-odds and is monotone for this run. The resulting SHAP explanations still refer to the underlying raw model, not the calibrated probability scale.
+Lower Brier is better. Calibration is assessed rather than assumed to help. See `figures/calibration.png` for reliability curves and `tables/metrics.csv` for log loss and uncalibrated/0.5-threshold comparisons. Calibration uses an independent sigmoid on log-odds and is monotone for this run. The resulting SHAP explanations still refer to the underlying raw model, not the calibrated probability scale.
 
 ## Review capacity and exposure analysis
 
@@ -180,20 +180,20 @@ The largest mean absolute SHAP contributors in the fixed 500-applicant holdout s
     text+='\n'.join(f'{i}. `{name}`: {value:.4f} mean absolute log-odds contribution.' for i,(name,value) in enumerate(shap.head(10).items(),1))
     text+=f'''
 
-Use `figures/shap_importance.png` and `figures/shap_distribution.png` with `feature_dictionary.csv` to explain these terms. SHAP additivity is checked against the raw prediction. Contributions are associations conditional on this model, not causal evidence. Coefficients in `logistic_coefficients.csv` use standardised numeric and one-hot features; exponentiating a numeric coefficient describes a one-standard-deviation change, conditional on the other predictors.
+Use `figures/shap_importance.png` and `figures/shap_distribution.png` with `tables/feature_dictionary.csv` to explain these terms. SHAP additivity is checked against the raw prediction. Contributions are associations conditional on this model, not causal evidence. Coefficients in `tables/logistic_coefficients.csv` use standardised numeric and one-hot features; exponentiating a numeric coefficient describes a one-standard-deviation change, conditional on the other predictors.
 
-`subgroup_diagnostics.csv` supplies sample sizes and outcome counts for gender and income-category diagnostics, and `audit/` adds age, family-status and education results, proxy-leakage tests and a counterfactual gender flip. Small groups are unstable, and these checks do not certify fairness. Proxies such as occupation remain under monitoring; any real deployment needs compliance review and ongoing outcome monitoring by group.
+`tables/subgroup_diagnostics.csv` supplies sample sizes and outcome counts for gender and income-category diagnostics, and `audit/` adds age, family-status and education results, proxy-leakage tests and a counterfactual gender flip. Small groups are unstable, and these checks do not certify fairness. Proxies such as occupation remain under monitoring; any real deployment needs compliance review and ongoing outcome monitoring by group.
 
 ## Predictions and reproducibility
 
-`predictions.csv` contains exactly {len(pred):,} template-ordered applicants and two columns, SK_ID_CURR and binary TARGET. Predicted class 1 count: {int(pred.TARGET.sum()):,}. These binary labels use the calibration-selected F2 threshold ({full.threshold:.6f}), not a forced 20% positive rate. `evaluation_risk_scores.csv` separately supplies calibrated probabilities, risk/exposure ranks and exact 10/20/30% review indicators.
+`predictions/predictions.csv` contains exactly {len(pred):,} template-ordered applicants and two columns, SK_ID_CURR and binary TARGET. Predicted class 1 count: {int(pred.TARGET.sum()):,}. These binary labels use the calibration-selected F2 threshold ({full.threshold:.6f}), not a forced 20% positive rate. `predictions/evaluation_risk_scores.csv` separately supplies calibrated probabilities, risk/exposure ranks and exact 10/20/30% review indicators.
 
-The saved production prototype is the same Full CatBoost evaluated above; it is trained on the fit partition, not all development labels. Reproduction instructions are in `../README.md`. `run_manifest.json` records input hashes, seed, partitions and selected settings; `verification.json` records the independent reconstruction check when completed.
+The saved production prototype is the same Full CatBoost evaluated above; it is trained on the fit partition, not all development labels. Reproduction instructions are in `../contributions/A_B_data_and_modelling/WORK_SUMMARY.md`. `run/run_manifest.json` records input hashes, seed, partitions and selected settings; `run/verification.json` records the independent reconstruction check when completed.
 
 ## Limitations and remaining group responsibilities
 
 The evaluation set has no labels, so no evaluation-set accuracy is claimed. The holdout is one random stratified split rather than a future time period. Model, hyperparameter and feature choices were made by cross-validation or legal requirement; the holdout was used only to report results. Unique customer identity across applications is unavailable. Source snapshot timing is assumed from the supplied dictionary and relative dates; real deployment needs point-in-time auditing and temporal validation. Missingness may indicate incomplete coverage rather than no debt. Scheduled-payment versions are retained separately because the supplied data do not identify which overlapping contractual schedule supersedes another.
 
-Members C/D should develop the business interpretation and responsible-use analysis from these measured results. Members E/F/G still own the final report, slide deck, recording, group review and submission. The official assessment requires disclosure of AI use; see `../AI_USAGE.md` and confirm intellectual ownership only after reviewing and understanding the work.
+Members C/D should develop the business interpretation and responsible-use analysis from these measured results. Members E/F/G still own the final report, slide deck, recording, group review and submission. The official assessment requires disclosure of AI use; see `../docs/AI_USAGE.md` and confirm intellectual ownership only after reviewing and understanding the work.
 '''
-    (out/'RESULTS.md').write_text(text)
+    (out.root/'RESULTS.md').write_text(text)

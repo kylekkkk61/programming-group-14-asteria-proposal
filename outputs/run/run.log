@@ -52,4 +52,4 @@ Fitting and calibrating catboost_lean
 logistic_full holdout_calibrated_f2 5400        436   0.237384 0.742601   0.165854 0.701835 0.426303 0.069481  0.253829   0.084470 3425 1539 130 306
 catboost_full holdout_calibrated_f2 5400        436   0.274728 0.769545   0.173181 0.660550 0.422659 0.067041  0.243092   0.085837 3589 1375 148 288
 catboost_lean holdout_calibrated_f2 5400        436   0.271633 0.767985   0.160937 0.740826 0.430552 0.067216  0.243943   0.074613 3280 1684 113 323
-Completed: outputs/predictions.csv
+Completed: /Users/kyle/Desktop/碩士資料/開學後/Term1/Programming and Big Data Analytics/Group Assignment/outputs/predictions/predictions.csv

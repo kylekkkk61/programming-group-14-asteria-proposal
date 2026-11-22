@@ -1,8 +1,8 @@
 # Personal-attribute audit and feature policy
 
-This report explains which personal attributes the final model may use, why, and what that choice costs. It is produced by `audit.py` and covers sex, age, family details, occupation and the remaining socio-economic fields. All numbers come from the files in this folder; `stage1_removal/` holds the first audit run that led to the decision.
+This report explains which personal attributes the final model may use, why, and what that choice costs. It is produced by `code/audit.py` and covers sex, age, family details, occupation and the remaining socio-economic fields. All numbers come from the result files in `outputs/audit/`; `outputs/audit/stage1_removal/` holds the first audit run that led to the decision.
 
-**Final policy.** No model uses `CODE_GENDER`, age (`DAYS_BIRTH`, `AGE_YEARS`), family fields (`NAME_FAMILY_STATUS`, `CNT_CHILDREN`, `CNT_FAM_MEMBERS`, `INCOME_PER_PERSON`, `NAME_TYPE_SUITE`) or occupation fields (`OCCUPATION_TYPE`, `ORGANIZATION_TYPE`). These ten columns stay in the feature tables so outcomes can be monitored by group. Income type, education and housing stay in the model as financial-circumstance fields and are monitored. The list lives in `EXCLUDED_FROM_MODELS` in `src/features.py`, and `verify_outputs.py` and the unit tests fail if any saved model uses one of them.
+**Final policy.** No model uses `CODE_GENDER`, age (`DAYS_BIRTH`, `AGE_YEARS`), family fields (`NAME_FAMILY_STATUS`, `CNT_CHILDREN`, `CNT_FAM_MEMBERS`, `INCOME_PER_PERSON`, `NAME_TYPE_SUITE`) or occupation fields (`OCCUPATION_TYPE`, `ORGANIZATION_TYPE`). These ten columns stay in the feature tables so outcomes can be monitored by group. Income type, education and housing stay in the model as financial-circumstance fields and are monitored. The list lives in `EXCLUDED_FROM_MODELS` in `code/src/features.py`, and `code/verify_outputs.py` and the unit tests fail if any saved model uses one of them.
 
 ---
 
@@ -29,11 +29,11 @@ This is a reading of primary sources for a student project, not legal advice. A 
 
 ## 2. Design
 
-Every variant reuses the locked partitions, the same five folds and the hyperparameters selected by `pipeline.py` for the final model (depth 4, l2_leaf_reg 5, SqrtBalanced class weights, 400 trees). The final ("policy") variant must reproduce the saved submitted model exactly, or the script stops.
+Every variant reuses the locked partitions, the same five folds and the hyperparameters selected by `code/pipeline.py` for the final model (depth 4, l2_leaf_reg 5, SqrtBalanced class weights, 400 trees). The final ("policy") variant must reproduce the saved submitted model exactly, or the script stops.
 
 **Retention rule, fixed before the results were seen.** Sex is excluded by law. Any other identity group is used only if adding it raises mean cross-validated AP **and** raises AP in at least four of five folds. Decisions use cross-validation only; the holdout is reported but never used to choose.
 
-The audit ran twice. Stage 1 (`stage1_removal/`) started from a model without sex and removed each group in turn; no group met the rule. Stage 2 (this folder) starts from the final model and adds each group back, under the final hyperparameters, to confirm the decision.
+The audit ran twice. Stage 1 (`outputs/audit/stage1_removal/`) started from a model without sex and removed each group in turn; no group met the rule. Stage 2 (the main files in `outputs/audit/`) starts from the final model and adds each group back, under the final hyperparameters, to confirm the decision.
 
 ---
 
@@ -132,6 +132,8 @@ Younger applicants are queued much more often, in line with a difficulty rate mo
 4. **Still required before any deployment:** compliance review of income type and education as possible proxies; monitoring of queue rates, approval rates after review and calibration by sex and age band; and re-running this audit on new, later data.
 
 ## Files
+
+All in `outputs/audit/`.
 
 | File | Content |
 |---|---|

@@ -1,6 +1,6 @@
 # Member D — Risk interpretation, errors and responsible lending (working draft)
 
-> **Handover note for Member D and Members F/G.** All numbers refer to the final model behind `predictions.csv`: Full CatBoost on all seven tables, with sex, age, family and occupation fields excluded from scoring and kept only for monitoring. Sources are exact Tree SHAP on 500 holdout applicants, the holdout predictions (5,400 applicants, 436 difficulty cases) and the audit in `audit/AUDIT.md`, whose legal sources were checked against legislation.gov.uk, the ICO and the FCA on 12 November 2026. Member D should decide what goes into the slides; the legal points are a reading of primary sources, not legal advice.
+> **Handover note for Member D and Members F/G.** All numbers refer to the final model behind `predictions.csv`: Full CatBoost on all seven tables, with sex, age, family and occupation fields excluded from scoring and kept only for monitoring. Sources are exact Tree SHAP on 500 holdout applicants, the holdout predictions (5,400 applicants, 436 difficulty cases) and the audit in `docs/personal_attribute_audit.md`, whose legal sources were checked against legislation.gov.uk, the ICO and the FCA on 12 November 2026. Member D should decide what goes into the slides; the legal points are a reading of primary sources, not legal advice.
 
 **Terminology.** "Repayment difficulty" means `TARGET = 1`: a payment more than X days late on at least one of the first Y instalments (X and Y undisclosed). It is not a default and says nothing about money lost.
 
@@ -10,7 +10,7 @@
 
 ### 1.1 Attribution by data source
 
-Mean absolute SHAP summed by source table (`shap_by_source.csv`; total 3.79 log-odds over the 500-applicant sample):
+Mean absolute SHAP summed by source table (`outputs/tables/shap_by_source.csv`; total 3.79 log-odds over the 500-applicant sample):
 
 | Source | Share |
 |---|---:|

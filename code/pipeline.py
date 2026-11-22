@@ -15,6 +15,7 @@ from src.features import (build_features, lean_columns, model_columns, require_u
 from src.modelling import (SEED, prepare, tune, make_model, score, best_threshold,
                            fit_calibrator, calibrated, top_reviews)
 from src.reporting import eda, evaluation_figures, explanations, review_figure, write_results
+from src.paths import ROOT, DATA, OUTPUTS, Layout
 
 
 def json_write(path, obj):
@@ -39,25 +40,32 @@ def align_predictions(result, template):
     return result
 
 
+def portable(value):
+    # Record repository-relative paths so the manifest holds no machine-specific locations.
+    try:
+        return str(Path(value).resolve().relative_to(ROOT))
+    except (TypeError, ValueError):
+        return value
+
+
 def run(args):
-    start=time.monotonic();out=Path(args.output);root=Path(args.data)
-    out.mkdir(parents=True,exist_ok=True);(out/'figures').mkdir(exist_ok=True)
+    start=time.monotonic();out=Layout(args.output).make();root=Path(args.data)
     print('Building development and evaluation features',flush=True)
     x,y,q,c=build_features(root,'development');ev,_,qe,ce=build_features(root,'evaluation')
     if set(x.index)&set(ev.index): raise ValueError('Development/evaluation applicants overlap')
     if not x.columns.equals(ev.columns): raise ValueError('Feature schemas differ')
     if not y.isin([0,1]).all(): raise ValueError('Invalid labels')
-    x.assign(TARGET=y).to_parquet(out/'development_features.parquet')
-    ev.to_parquet(out/'evaluation_features.parquet')
+    x.assign(TARGET=y).to_parquet(out.features/'development_features.parquet')
+    ev.to_parquet(out.features/'evaluation_features.parquet')
     eda(x,y,pd.concat([q,qe]),pd.concat([c,ce]),out)
     dictionary=pd.read_csv(root/'data_dictionary.csv')
-    feature_documentation(x.columns,dictionary).to_csv(out/'feature_dictionary.csv',index=False)
+    feature_documentation(x.columns,dictionary).to_csv(out.tables/'feature_dictionary.csv',index=False)
     # Locked random partitions: 60% fit/tune, 20% calibration/threshold, 20% final holdout.
     fit_cal,hold=train_test_split(np.arange(len(x)),test_size=.2,stratify=y,random_state=SEED)
     fit,cal=train_test_split(fit_cal,test_size=.25,stratify=y.iloc[fit_cal],random_state=SEED)
     partitions=pd.Series(index=x.index,dtype='str',name='partition')
     for name,idx in [('fit',fit),('calibration',cal),('holdout',hold)]: partitions.iloc[idx]=name
-    partitions.to_csv(out/'partitions.csv')
+    partitions.to_csv(out.features/'partitions.csv')
     cats=list(x.select_dtypes(exclude='number').columns)
     x=prepare(x,cats);ev=prepare(ev,cats)
     # Monitoring-only protected attributes stay in x for subgroup reporting but never enter a model.
@@ -68,14 +76,14 @@ def run(args):
     all_cv=[];metrics=[];review=[];predictions={};thresholds={};choices={}
     models=[('logistic_full','logistic',full_cols,lr_candidates),('catboost_full','catboost',full_cols,candidates)]
     for label,kind,cols,grid in models:
-        config,cv=tune(kind,x.iloc[fit][cols],y.iloc[fit],grid,args.threads,label,out)
+        config,cv=tune(kind,x.iloc[fit][cols],y.iloc[fit],grid,args.threads,label,out.tables)
         all_cv.append(cv);choices[label]=config
     # Same training budget and parameters isolate the contribution of the extra tables.
-    _,lean_cv=tune('catboost',x.iloc[fit][lean],y.iloc[fit],[choices['catboost_full']],args.threads,'catboost_lean',out)
+    _,lean_cv=tune('catboost',x.iloc[fit][lean],y.iloc[fit],[choices['catboost_full']],args.threads,'catboost_lean',out.tables)
     all_cv.append(lean_cv);choices['catboost_lean']=choices['catboost_full']
     models.append(('catboost_lean','catboost',lean,[]))
-    pd.concat(all_cv).to_csv(out/'cross_validation.csv',index=False)
-    json_write(out/'selected_parameters.json',choices)
+    pd.concat(all_cv).to_csv(out.tables/'cross_validation.csv',index=False)
+    json_write(out.models/'selected_parameters.json',choices)
     for label,kind,cols,_ in models:
         print(f'Fitting and calibrating {label}',flush=True)
         model=make_model(kind,x[cols],choices[label],args.threads)
@@ -92,24 +100,24 @@ def run(args):
             metrics.append(dict(model=label,phase=phase,**score(yy,pp,thr)))
         review.extend(top_reviews(x.index[hold],y.iloc[hold],p,x.iloc[hold].AMT_CREDIT,label))
         pd.DataFrame({ID:x.index[hold],'TARGET':y.iloc[hold].values,'raw_probability':raw,
-            'calibrated_probability':p,'predicted_class':(p>=threshold).astype(int)}).to_csv(out/f'holdout_{label}.csv',index=False)
+            'calibrated_probability':p,'predicted_class':(p>=threshold).astype(int)}).to_csv(out.predictions/f'holdout_{label}.csv',index=False)
         joblib.dump(dict(model=model,calibrator=calibrator,threshold=threshold,columns=cols,
-            categories=[c for c in cats if c in cols]),out/f'{label}.joblib')
+            categories=[c for c in cats if c in cols]),out.models/f'{label}.joblib')
         if label=='catboost_full':
-            model.save_model(str(out/'catboost_full.cbm'))
+            model.save_model(str(out.models/'catboost_full.cbm'))
             print('Computing exact Tree SHAP explanations',flush=True)
             explanations(model,x.iloc[hold][cols],out,args.threads)
         if kind=='logistic':
             pre=model.named_steps['preprocess'];coef=model.named_steps['classifier'].coef_[0]
-            pd.DataFrame({'feature':pre.get_feature_names_out(),'coefficient':coef}).sort_values('coefficient').to_csv(out/'logistic_coefficients.csv',index=False)
-    pd.DataFrame(metrics).to_csv(out/'metrics.csv',index=False)
-    reviews=pd.DataFrame(review);reviews.to_csv(out/'review_strategies.csv',index=False)
+            pd.DataFrame({'feature':pre.get_feature_names_out(),'coefficient':coef}).sort_values('coefficient').to_csv(out.tables/'logistic_coefficients.csv',index=False)
+    pd.DataFrame(metrics).to_csv(out.tables/'metrics.csv',index=False)
+    reviews=pd.DataFrame(review);reviews.to_csv(out.tables/'review_strategies.csv',index=False)
     evaluation_figures(y.iloc[hold],predictions,thresholds,out);review_figure(reviews,out)
     template=pd.read_csv(root/'prediction_template.csv')
-    result,p=predict_saved(out/'catboost_full.joblib',ev,template)
-    result.to_csv(out/'predictions.csv',index=False)
+    result,p=predict_saved(out.models/'catboost_full.joblib',ev,template)
+    result.to_csv(out.predictions/'predictions.csv',index=False)
     # Independent re-load checks the submitted CSV contract, not just the in-memory frame.
-    pd.testing.assert_frame_equal(pd.read_csv(out/'predictions.csv'),result)
+    pd.testing.assert_frame_equal(pd.read_csv(out.predictions/'predictions.csv'),result)
     risk=pd.DataFrame({ID:ev.index,'repayment_difficulty_probability':p,'AMT_CREDIT':ev.AMT_CREDIT.to_numpy()})
     risk['exposure_score']=risk.repayment_difficulty_probability*risk.AMT_CREDIT
     for strategy,col in [('probability','repayment_difficulty_probability'),('exposure','exposure_score')]:
@@ -117,7 +125,7 @@ def run(args):
         rank=pd.Series(np.arange(1,len(risk)+1),index=order).reindex(risk.index)
         risk[f'{strategy}_rank']=rank
         for pct in [10,20,30]: risk[f'{strategy}_top{pct}']=rank.le(int(np.ceil(len(risk)*pct/100))).astype(int)
-    template[[ID]].merge(risk,on=ID,validate='one_to_one').to_csv(out/'evaluation_risk_scores.csv',index=False)
+    template[[ID]].merge(risk,on=ID,validate='one_to_one').to_csv(out.predictions/'evaluation_risk_scores.csv',index=False)
     # Descriptive subgroup results assist Member D; this is not a fairness certification.
     full_p=predictions['catboost_full'][1];groups=[]
     for col in ['CODE_GENDER','NAME_INCOME_TYPE']:
@@ -126,10 +134,10 @@ def run(args):
             ix=np.flatnonzero(vals==v);yy=y.iloc[hold].iloc[ix]
             if yy.nunique()==2:
                 groups.append(dict(group_column=col,group=v,**score(yy,full_p[ix],thresholds['catboost_full'])))
-    pd.DataFrame(groups).to_csv(out/'subgroup_diagnostics.csv',index=False)
+    pd.DataFrame(groups).to_csv(out.tables/'subgroup_diagnostics.csv',index=False)
     files=sorted(root.rglob('*.csv'))
-    json_write(out/'run_manifest.json',dict(seed=SEED,python=platform.python_version(),
-        elapsed_seconds=time.monotonic()-start,arguments=vars(args),
+    json_write(out.run/'run_manifest.json',dict(seed=SEED,python=platform.python_version(),
+        elapsed_seconds=time.monotonic()-start,arguments={k:portable(v) for k,v in vars(args).items()},
         rows={'development':len(x),'evaluation':len(ev),'fit':len(fit),'calibration':len(cal),'holdout':len(hold)},
         full_features=len(full_cols),lean_features=len(lean),positive_rate=float(y.mean()),
         excluded_from_models=EXCLUDED_FROM_MODELS,
@@ -137,13 +145,13 @@ def run(args):
         input_sha256={str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}))
     write_results(out)
     print(pd.DataFrame(metrics).query("phase == 'holdout_calibrated_f2'").to_string(index=False),flush=True)
-    print(f'Completed: {out / "predictions.csv"}',flush=True)
+    print(f'Completed: {out.predictions / "predictions.csv"}',flush=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--data',default='asteria_student_data')
-    parser.add_argument('--output',default='outputs')
+    parser.add_argument('--data',default=str(DATA))
+    parser.add_argument('--output',default=str(OUTPUTS))
     parser.add_argument('--iterations',type=int,default=400,help='Fixed tree budget for each CV candidate (no holdout early stopping)')
     parser.add_argument('--threads',type=int,default=4)
     args=parser.parse_args()

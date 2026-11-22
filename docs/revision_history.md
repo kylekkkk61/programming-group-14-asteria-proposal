@@ -12,9 +12,9 @@ This record covers the fixes for the decimal-precision error and the SHAP legend
 ## Verification evidence
 
 - All 17 regression tests pass; the new decimal-payment case failed before the fix.
-- An independent `fractions.Fraction` exact-rational check covered every raw due instalment: 970,946 in development and 107,544 in evaluation. Differences in shortfall, late and delay_days were all 0. See `instalment_precision_check.json`.
+- An independent `fractions.Fraction` exact-rational check covered every raw due instalment: 970,946 in development and 107,544 in evaluation. Differences in shortfall, late and delay_days were all 0. See `outputs/run/instalment_precision_check.json`.
 - All 45 five-fold candidate fits and the three final model fits were re-run; features, calibrators, thresholds, models, figures and predictions were rebuilt.
-- Features were rebuilt again from the seven raw evaluation tables and scored with the new saved model; the 3,000 predictions exactly match the delivered CSV. ID, column, label and review-capacity checks pass; see `verification.json`.
+- Features were rebuilt again from the seven raw evaluation tables and scored with the new saved model; the 3,000 predictions exactly match the delivered CSV. ID, column, label and review-capacity checks pass; see `outputs/run/verification.json`.
 - The old and new partitions are identical, and every non-INST feature is identical value by value.
 - Development: 4,786 applicants have changed instalment features, across 48 features. This count includes tiny numerical differences from the exact decimal conversion and is not the number of misclassified delays.
 - Evaluation: 525 applicants have changed instalment features, across 42 features, with the same caveat.
@@ -44,7 +44,7 @@ The Full/Lean difference is still a descriptive comparison on one holdout and do
 
 ## What changed
 
-The model no longer uses ten personal attributes, which are kept only for monitoring: `CODE_GENDER` (excluded because sex has no lawful basis as a credit-scoring input under the Equality Act 2010), age, family fields and occupation fields (excluded under data minimisation because adding them gave no consistent cross-validated gain). A `Maternity leave` income type is masked if it appears; this extract has none. The evidence, the pre-set retention rule and the checked legal sources are in `audit/AUDIT.md`.
+The model no longer uses ten personal attributes, which are kept only for monitoring: `CODE_GENDER` (excluded because sex has no lawful basis as a credit-scoring input under the Equality Act 2010), age, family fields and occupation fields (excluded under data minimisation because adding them gave no consistent cross-validated gain). A `Maternity leave` income type is masked if it appears; this extract has none. The evidence, the pre-set retention rule and the checked legal sources are in `docs/personal_attribute_audit.md`.
 
 The pipeline re-ran its pre-specified procedure unchanged: the same split, folds, candidate grids and AP selection rule. On the reduced feature set it selected different CatBoost settings (depth 4, l2_leaf_reg 5, SqrtBalanced class weights instead of depth 6, l2_leaf_reg 8, no class weights). The top two candidates differ by 0.0002 CV AP.
 
@@ -58,7 +58,7 @@ The pipeline re-ran its pre-specified procedure unchanged: the same split, folds
 
 Full CatBoost Top 20% queue: 233 → 222 difficulty cases found (of 436). Gap between men's and women's queue rates: 13.2 → 5.4 points. Evaluation predictions: 293 of 3,000 labels changed; predicted positives went from 783 to 920 as the label threshold moved from 0.0956 to 0.0858.
 
-The before/after model differences mix two effects: removing attributes and the new hyperparameters. `audit/AUDIT.md` separates them by comparing variants under the same settings; under those settings the cost of the policy is AP −0.010 (95% interval −0.025 to +0.005).
+The before/after model differences mix two effects: removing attributes and the new hyperparameters. `docs/personal_attribute_audit.md` separates them by comparing variants under the same settings; under those settings the cost of the policy is AP −0.010 (95% interval −0.025 to +0.005).
 
 ## Limits
 

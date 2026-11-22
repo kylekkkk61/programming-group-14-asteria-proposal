@@ -11,7 +11,7 @@ Predict the dataset-defined repayment difficulty outcome and prioritise human re
 - Development applicants: 27,000; evaluation applicants: 3,000; development difficulty rate: 8.07%.
 - Full feature count: 1,210; Lean feature count: 439. Full uses all seven tables. Lean uses current applications, previous applications and instalments only; it still includes the application's external scores and bureau enquiry counts.
 - All features preserve one row per applicant. Bureau history is aggregated to account level before applicant aggregation. No applicant IDs or TARGET are used as predictors.
-- 10 personal attributes are kept for outcome monitoring only and are not used by any model: CODE_GENDER, DAYS_BIRTH, AGE_YEARS, NAME_FAMILY_STATUS, CNT_CHILDREN, CNT_FAM_MEMBERS, INCOME_PER_PERSON, NAME_TYPE_SUITE, OCCUPATION_TYPE, ORGANIZATION_TYPE. Sex is excluded because it has no lawful basis as a credit-scoring input under the Equality Act 2010; age, family and occupation fields are excluded under data minimisation because they gave no consistent cross-validated gain. See `audit/AUDIT.md` for the tests behind this policy.
+- 10 personal attributes are kept for outcome monitoring only and are not used by any model: CODE_GENDER, DAYS_BIRTH, AGE_YEARS, NAME_FAMILY_STATUS, CNT_CHILDREN, CNT_FAM_MEMBERS, INCOME_PER_PERSON, NAME_TYPE_SUITE, OCCUPATION_TYPE, ORGANIZATION_TYPE. Sex is excluded because it has no lawful basis as a credit-scoring input under the Equality Act 2010; age, family and occupation fields are excluded under data minimisation because they gave no consistent cross-validated gain. See `../docs/personal_attribute_audit.md` for the tests behind this policy.
 - Split instalment payments are consolidated using exact source-decimal arithmetic before calculating arrears; no currency rounding or arbitrary forgiveness threshold is applied. Undefined ratios remain missing; employment sentinel values become missing with an indicator. Histories without previous-application parent rows are retained via their own validated applicant ID.
 - Three development bureau records with post-application update dates are excluded. Dates with uncertain realised-outcome availability are omitted or masked; future scheduled contractual dates are distinguished from realised future events.
 
@@ -24,7 +24,7 @@ Predict the dataset-defined repayment difficulty outcome and prioritise human re
 | evaluation | pos_cash_balance | 313 |
 | evaluation | credit_card_balance | 80 |
 
-The raw dictionary and feature-level definitions are in `feature_dictionary.csv`; audit evidence is in `data_quality.csv`, `raw_column_profile.csv` and `feature_profile.csv`. The dictionary defines TARGET with unspecified X/Y timing parameters, so it must not be renamed as a specific 90-day default or a loss event.
+The raw dictionary and feature-level definitions are in `tables/feature_dictionary.csv`; audit evidence is in `tables/data_quality.csv`, `tables/raw_column_profile.csv` and `tables/feature_profile.csv`. The dictionary defines TARGET with unspecified X/Y timing parameters, so it must not be renamed as a specific 90-day default or a loss event.
 
 ## Validation and selection
 
@@ -64,7 +64,7 @@ Full-minus-Lean holdout AP difference: **+0.0031**. This is a descriptive differ
 | catboost_full | 0.08018 | 0.06704 |
 | catboost_lean | 0.08095 | 0.06722 |
 
-Lower Brier is better. Calibration is assessed rather than assumed to help. See `figures/calibration.png` for reliability curves and `metrics.csv` for log loss and uncalibrated/0.5-threshold comparisons. Calibration uses an independent sigmoid on log-odds and is monotone for this run. The resulting SHAP explanations still refer to the underlying raw model, not the calibrated probability scale.
+Lower Brier is better. Calibration is assessed rather than assumed to help. See `figures/calibration.png` for reliability curves and `tables/metrics.csv` for log loss and uncalibrated/0.5-threshold comparisons. Calibration uses an independent sigmoid on log-odds and is monotone for this run. The resulting SHAP explanations still refer to the underlying raw model, not the calibrated probability scale.
 
 ## Review capacity and exposure analysis
 
@@ -96,18 +96,18 @@ The largest mean absolute SHAP contributors in the fixed 500-applicant holdout s
 9. `INST__on_time_paid__min`: 0.0586 mean absolute log-odds contribution.
 10. `BUREAU__DAYS_ENDDATE_FACT__max`: 0.0573 mean absolute log-odds contribution.
 
-Use `figures/shap_importance.png` and `figures/shap_distribution.png` with `feature_dictionary.csv` to explain these terms. SHAP additivity is checked against the raw prediction. Contributions are associations conditional on this model, not causal evidence. Coefficients in `logistic_coefficients.csv` use standardised numeric and one-hot features; exponentiating a numeric coefficient describes a one-standard-deviation change, conditional on the other predictors.
+Use `figures/shap_importance.png` and `figures/shap_distribution.png` with `tables/feature_dictionary.csv` to explain these terms. SHAP additivity is checked against the raw prediction. Contributions are associations conditional on this model, not causal evidence. Coefficients in `tables/logistic_coefficients.csv` use standardised numeric and one-hot features; exponentiating a numeric coefficient describes a one-standard-deviation change, conditional on the other predictors.
 
-`subgroup_diagnostics.csv` supplies sample sizes and outcome counts for gender and income-category diagnostics, and `audit/` adds age, family-status and education results, proxy-leakage tests and a counterfactual gender flip. Small groups are unstable, and these checks do not certify fairness. Proxies such as occupation remain under monitoring; any real deployment needs compliance review and ongoing outcome monitoring by group.
+`tables/subgroup_diagnostics.csv` supplies sample sizes and outcome counts for gender and income-category diagnostics, and `audit/` adds age, family-status and education results, proxy-leakage tests and a counterfactual gender flip. Small groups are unstable, and these checks do not certify fairness. Proxies such as occupation remain under monitoring; any real deployment needs compliance review and ongoing outcome monitoring by group.
 
 ## Predictions and reproducibility
 
-`predictions.csv` contains exactly 3,000 template-ordered applicants and two columns, SK_ID_CURR and binary TARGET. Predicted class 1 count: 920. These binary labels use the calibration-selected F2 threshold (0.085837), not a forced 20% positive rate. `evaluation_risk_scores.csv` separately supplies calibrated probabilities, risk/exposure ranks and exact 10/20/30% review indicators.
+`predictions/predictions.csv` contains exactly 3,000 template-ordered applicants and two columns, SK_ID_CURR and binary TARGET. Predicted class 1 count: 920. These binary labels use the calibration-selected F2 threshold (0.085837), not a forced 20% positive rate. `predictions/evaluation_risk_scores.csv` separately supplies calibrated probabilities, risk/exposure ranks and exact 10/20/30% review indicators.
 
-The saved production prototype is the same Full CatBoost evaluated above; it is trained on the fit partition, not all development labels. Reproduction instructions are in `../README.md`. `run_manifest.json` records input hashes, seed, partitions and selected settings; `verification.json` records the independent reconstruction check when completed.
+The saved production prototype is the same Full CatBoost evaluated above; it is trained on the fit partition, not all development labels. Reproduction instructions are in `../contributions/A_B_data_and_modelling/WORK_SUMMARY.md`. `run/run_manifest.json` records input hashes, seed, partitions and selected settings; `run/verification.json` records the independent reconstruction check when completed.
 
 ## Limitations and remaining group responsibilities
 
 The evaluation set has no labels, so no evaluation-set accuracy is claimed. The holdout is one random stratified split rather than a future time period. Model, hyperparameter and feature choices were made by cross-validation or legal requirement; the holdout was used only to report results. Unique customer identity across applications is unavailable. Source snapshot timing is assumed from the supplied dictionary and relative dates; real deployment needs point-in-time auditing and temporal validation. Missingness may indicate incomplete coverage rather than no debt. Scheduled-payment versions are retained separately because the supplied data do not identify which overlapping contractual schedule supersedes another.
 
-Members C/D should develop the business interpretation and responsible-use analysis from these measured results. Members E/F/G still own the final report, slide deck, recording, group review and submission. The official assessment requires disclosure of AI use; see `../AI_USAGE.md` and confirm intellectual ownership only after reviewing and understanding the work.
+Members C/D should develop the business interpretation and responsible-use analysis from these measured results. Members E/F/G still own the final report, slide deck, recording, group review and submission. The official assessment requires disclosure of AI use; see `../docs/AI_USAGE.md` and confirm intellectual ownership only after reviewing and understanding the work.

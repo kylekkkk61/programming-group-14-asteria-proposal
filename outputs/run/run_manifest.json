@@ -1,9 +1,9 @@
 {
   "seed": 2026,
   "python": "3.12.14",
-  "elapsed_seconds": 547.5486350000137,
+  "elapsed_seconds": 538.5907034170014,
   "arguments": {
-    "data": "asteria_student_data",
+    "data": "data/asteria_student_data",
     "output": "outputs",
     "iterations": 400,
     "threads": 4

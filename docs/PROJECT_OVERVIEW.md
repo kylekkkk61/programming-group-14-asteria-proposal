@@ -87,7 +87,7 @@ We checked the law at the source (legislation.gov.uk, the ICO and the FCA) and t
 
 The rule was fixed before the results were seen: a group is used only if it improves average cross-validated AP and does so in at least four of five folds. Sex was the only group with some signal, which is exactly why it is excluded by law rather than by a statistical test.
 
-**Cost and benefit.** Compared with a model using every attribute, the final model scores AP 0.275 against 0.285 and finds 222 against 232 cases, a difference within sampling noise. In exchange, the gap between the share of men and of women sent to review falls from 13.2 to 5.4 percentage points. In a model that does use sex, changing only an applicant's recorded sex moves 164 men out of the review queue and 287 women into it. Details: `outputs/audit/AUDIT.md`.
+**Cost and benefit.** Compared with a model using every attribute, the final model scores AP 0.275 against 0.285 and finds 222 against 232 cases, a difference within sampling noise. In exchange, the gap between the share of men and of women sent to review falls from 13.2 to 5.4 percentage points. In a model that does use sex, changing only an applicant's recorded sex moves 164 men out of the review queue and 287 women into it. Details: `docs/personal_attribute_audit.md`.
 
 ## 6. Business strategy and the reasons behind it
 
@@ -112,22 +112,25 @@ The key decisions, each made in the group discussion:
 
 ## 7. Where everything is
 
+The repository has five top-level folders: `docs/` (shared documents), `contributions/` (one folder per member or role), `code/` (all Python), `data/` (the course dataset) and `outputs/` (everything the code produces, grouped into tables, figures, models, predictions, features, audit and run records). Paths below are relative to the repository root.
+
 | File | What it holds | Main readers |
 |---|---|---|
-| `PROJECT_OVERVIEW.md` | This document | Everyone |
-| `outputs/MEMBER_C_BUSINESS_STRATEGY.md` | Business case, strategy comparison, operating points, data choice, scenario, pilot, claims to avoid | C, F, G |
-| `contributions/Member_C_Business_Strategy_Weijie_Li.docx` | Member C's own business strategy write-up (internal alignment, not for submission) | Everyone |
-| `outputs/MEMBER_D_RISK_AND_RESPONSIBLE_AI.md` | Risk drivers, error analysis, legal position, fairness results, deployment recommendations | D, F, G |
-| `contributions/Member_D_Risk_Responsible_Lending_Liyan_Zhang.docx` | Member D's own risk and responsible-lending write-up (internal alignment, not for submission) | Everyone |
-| `outputs/MEMBER_E_TECHNICAL_REPORT.md` | Report body draft, figure list, AI declaration template | E |
-| `outputs/audit/AUDIT.md` | Personal-attribute tests and checked legal sources | D, E |
+| `docs/PROJECT_OVERVIEW.md` | This document | Everyone |
+| `contributions/C_business_strategy/C_draft_business_strategy.md` | Business case, strategy comparison, operating points, data choice, scenario, pilot, claims to avoid | C, F, G |
+| `contributions/C_business_strategy/C_business_strategy_Weijie_Li.docx` | Member C's own business strategy write-up (internal alignment, not for submission) | Everyone |
+| `contributions/D_risk_and_responsible_lending/D_draft_risk_and_responsible_lending.md` | Risk drivers, error analysis, legal position, fairness results, deployment recommendations | D, F, G |
+| `contributions/D_risk_and_responsible_lending/D_risk_and_responsible_lending_Liyan_Zhang.docx` | Member D's own risk and responsible-lending write-up (internal alignment, not for submission) | Everyone |
+| `contributions/E_technical_report/E_draft_technical_report.md` | Report body draft, figure list, AI declaration template | E |
+| `docs/personal_attribute_audit.md` | Personal-attribute tests and checked legal sources | D, E |
 | `outputs/RESULTS.md` | Measured technical results | E, B |
 | `outputs/figures/` | Charts for the report and slides | E, F |
-| `outputs/feature_dictionary.csv` | Definition of all 1,220 columns | Anyone explaining a feature |
-| `outputs/CORRECTION_REPORT.md` | What changed in each revision and why | Anyone asked about earlier numbers |
-| `README.md` | How to run the code and what each file is | B, G |
-| `AI_USAGE.md` | Record of AI use so far | E, G |
-| `pipeline.py`, `src/`, `audit.py`, `tests/` | The code | A, B |
+| `outputs/tables/feature_dictionary.csv` | Definition of all 1,220 columns | Anyone explaining a feature |
+| `docs/revision_history.md` | What changed in each revision and why | Anyone asked about earlier numbers |
+| `README.md` | Repository front page: folders and quick links | Everyone |
+| `contributions/A_B_data_and_modelling/WORK_SUMMARY.md` | What the technical work did, how to run it, file-by-file guide | B, G |
+| `docs/AI_USAGE.md` | Record of AI use so far | E, G |
+| `code/pipeline.py`, `code/src/`, `code/audit.py`, `code/tests/` | The code | A, B |
 
 ## 8. What each of us does next
 
@@ -140,7 +143,7 @@ The key decisions, each made in the group discussion:
 | G | Write the 10–15 minute script with F, organise presenters and recording, and assemble `group_number_14.zip` (report PDF, slides PDF, code, `predictions.csv`; no datasets) |
 | All | Read this overview, make sure you can explain the approach in your own words, and review the AI declaration before it is signed |
 
-**Sending changes.** Only the group lead uses Git. Download the repository ("Code → Download ZIP" on GitHub), edit files locally, and send the changed files back; they will be committed to the repository. Do not edit the numbers by hand: if a result needs to change, ask for the code to be re-run.
+**Sending changes.** Only the group lead uses Git. Download the repository ("Code → Download ZIP" on GitHub), edit files locally, and send the changed files back; they will be placed in your folder under `contributions/` and committed. Do not edit the numbers by hand: if a result needs to change, ask for the code to be re-run.
 
 **Suggested pitch storyline** (for C, F and G to refine): Asteria's problem (rare difficulty, limited review capacity) → our solution (a ranked review queue, humans still decide) → evidence (half the difficulty cases in a fifth of the reviews) → built to be lawful and fair (personal attributes excluded at negligible cost) → what drives risk → options and trade-offs (exposure ranking, Lean data) → a pilot plan and what Asteria needs to share for a financial case.
 
@@ -156,7 +159,7 @@ The key decisions, each made in the group discussion:
 
 # Part 2 — Data processing in detail
 
-This part explains how the seven raw tables become one modelling table with one row per applicant. The code is in `src/features.py` (feature building) and `pipeline.py` (the run that calls it). Numbers refer to the development dataset unless stated otherwise and come from `outputs/data_quality.csv`, `outputs/feature_dictionary.csv` and `outputs/run_manifest.json`.
+This part explains how the seven raw tables become one modelling table with one row per applicant. The code is in `code/src/features.py` (feature building) and `code/pipeline.py` (the run that calls it). Numbers refer to the development dataset unless stated otherwise and come from `outputs/tables/data_quality.csv`, `outputs/tables/feature_dictionary.csv` and `outputs/run/run_manifest.json`.
 
 **In one paragraph.** We read seven CSV tables, check that every key links correctly, keep only information that existed on the day of the application, clean placeholder values, and summarise each applicant's history (past applications, instalment payments, external credit, POS loans and credit cards) into counts, averages, maxima, minima and recent trends. The result is 27,000 development rows and 3,000 evaluation rows, each with 1,220 columns, of which the models use 1,210. The same code runs on both datasets, so both tables have exactly the same columns.
 
@@ -224,7 +227,7 @@ The same function, `build_features`, runs once for the development folder and on
 
 #### D3.1 Reading and profiling
 
-Every table is read as-is and profiled: column type, share missing and number of distinct values (`outputs/raw_column_profile.csv`). Exact duplicate rows would be counted and removed; this extract has none in any table. Instalment amounts are read as text, not numbers, so they can be summed exactly (Section D3.5).
+Every table is read as-is and profiled: column type, share missing and number of distinct values (`outputs/tables/raw_column_profile.csv`). Exact duplicate rows would be counted and removed; this extract has none in any table. Instalment amounts are read as text, not numbers, so they can be summed exactly (Section D3.5).
 
 #### D3.2 Key and link checks
 
@@ -299,7 +302,7 @@ The extract shows few rows outside these rules, which suggests it was already cu
 | `delay_days` | Days from the due date to the day the cumulative payments reached the amount; if never reached, counted up to the application day |
 | `payment_unknown` | 1 if a payment row has a missing date or amount; then `paid`, `shortfall`, `late` and `delay_days` stay missing instead of being treated as unpaid |
 
-**Exact arithmetic.** Amounts in this table have fractional cents. Ordinary computer arithmetic can produce tiny errors, so 89.73 + 6328.575 might not exactly equal 6418.305. Before we fixed this, a real instalment (applicant 104276, loan 2566955, instalment 5) was wrongly marked late by 1,024 days. We now read amounts as text and sum them exactly with Python's `Decimal` type, with no rounding and no tolerance, so genuine small shortfalls still count. An independent check using exact fractions agreed with our results on all 1,078,490 due instalments in both datasets (`outputs/instalment_precision_check.json`).
+**Exact arithmetic.** Amounts in this table have fractional cents. Ordinary computer arithmetic can produce tiny errors, so 89.73 + 6328.575 might not exactly equal 6418.305. Before we fixed this, a real instalment (applicant 104276, loan 2566955, instalment 5) was wrongly marked late by 1,024 days. We now read amounts as text and sum them exactly with Python's `Decimal` type, with no rounding and no tolerance, so genuine small shortfalls still count. An independent check using exact fractions agreed with our results on all 1,078,490 due instalments in both datasets (`outputs/run/instalment_precision_check.json`).
 
 Results in development: 8.8% of instalments were late, 247 still had a shortfall at application, and 237 had an unknown payment.
 
@@ -369,13 +372,13 @@ Feature names follow a fixed pattern: `SOURCE[_window]__field__statistic`.
 | `BUREAU__BH__delinquent__mean__mean` | Per bureau account, the share of known-status months that were delinquent; then averaged across the applicant's accounts |
 | `BUREAU_12m__debt_to_credit__max` | Highest debt-to-credit ratio among bureau accounts opened in the last 12 months |
 
-`outputs/feature_dictionary.csv` gives every one of the 1,220 columns a source, a plain definition, whether models use it, and whether it is in Lean.
+`outputs/tables/feature_dictionary.csv` gives every one of the 1,220 columns a source, a plain definition, whether models use it, and whether it is in Lean.
 
 ---
 
 ### D5. Personal attributes
 
-Ten columns stay in the table for monitoring outcomes by group but are never given to a model (`EXCLUDED_FROM_MODELS` in `src/features.py`):
+Ten columns stay in the table for monitoring outcomes by group but are never given to a model (`EXCLUDED_FROM_MODELS` in `code/src/features.py`):
 
 | Columns | Reason |
 |---|---|
@@ -384,7 +387,7 @@ Ten columns stay in the table for monitoring outcomes by group but are never giv
 | `NAME_FAMILY_STATUS`, `CNT_CHILDREN`, `CNT_FAM_MEMBERS`, `INCOME_PER_PERSON`, `NAME_TYPE_SUITE` | No consistent gain |
 | `OCCUPATION_TYPE`, `ORGANIZATION_TYPE` | No gain, and the strongest proxy for sex |
 
-The rule, the tests and the checked legal sources are in `outputs/audit/AUDIT.md`. Income type, education and housing remain in the model as financial circumstances and are monitored as possible proxies.
+The rule, the tests and the checked legal sources are in `docs/personal_attribute_audit.md`. Income type, education and housing remain in the model as financial circumstances and are monitored as possible proxies.
 
 ---
 
@@ -393,10 +396,10 @@ The rule, the tests and the checked legal sources are in `outputs/audit/AUDIT.md
 | Check | Where | Result |
 |---|---|---|
 | Keys, links, ownership, duplicates, schema match | Built into `build_features`; the run stops on failure | Passed |
-| Exact instalment arithmetic on every due instalment | `tests/check_instalment_precision.py` | 0 mismatches in 1,078,490 |
-| 18 unit tests: split payments, future payments, unknown payments, windows, ratios, excluded attributes, thresholds, prediction format | `tests/test_pipeline.py` | All pass |
-| Rebuild evaluation features from the raw CSVs and re-score with the saved model | `verify_outputs.py` | All 3,000 predictions reproduced exactly |
-| No ID, TARGET or excluded attribute used as a model input | `verify_outputs.py` | Passed |
+| Exact instalment arithmetic on every due instalment | `code/tests/check_instalment_precision.py` | 0 mismatches in 1,078,490 |
+| 18 unit tests: split payments, future payments, unknown payments, windows, ratios, excluded attributes, thresholds, prediction format | `code/tests/test_pipeline.py` | All pass |
+| Rebuild evaluation features from the raw CSVs and re-score with the saved model | `code/verify_outputs.py` | All 3,000 predictions reproduced exactly |
+| No ID, TARGET or excluded attribute used as a model input | `code/verify_outputs.py` | Passed |
 
 
 ---

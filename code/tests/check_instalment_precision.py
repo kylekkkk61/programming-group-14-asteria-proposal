@@ -1,6 +1,6 @@
 """Independent exact-rational oracle for every supplied due instalment.
 
-Run from the project root with: python -m tests.check_instalment_precision
+Run from the repository root with: python code/tests/check_instalment_precision.py
 This check reads original decimal strings and never changes source data.
 """
 from fractions import Fraction
@@ -8,12 +8,16 @@ from itertools import groupby
 import json
 import math
 from pathlib import Path
+import sys
 import pandas as pd
-from src.features import instalments
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.features import instalments  # noqa: E402
+from src.paths import DATA, Layout  # noqa: E402
 
 
 def check(split):
-    path=Path('asteria_student_data') / f'{split} dataset' / 'instalment_payments.csv'
+    path=DATA / f'{split} dataset' / 'instalment_payments.csv'
     d=pd.read_csv(path,dtype={'AMT_INSTALMENT':'str','AMT_PAYMENT':'str'}).drop_duplicates()
     actual=instalments(d)
     keys=['SK_ID_CURR','SK_ID_PREV','NUM_INSTALMENT_VERSION','NUM_INSTALMENT_NUMBER','DAYS_INSTALMENT']
@@ -50,4 +54,6 @@ def check(split):
 
 
 if __name__=='__main__':
-    print(json.dumps({'status':'passed','results':[check(s) for s in ['development','evaluation']]},indent=2))
+    report=json.dumps({'status':'passed','results':[check(s) for s in ['development','evaluation']]},indent=2)
+    (Layout().make().run/'instalment_precision_check.json').write_text(report+'\n')
+    print(report)
