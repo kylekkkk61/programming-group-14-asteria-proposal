@@ -119,9 +119,9 @@ Technical references: [scikit-learn Average Precision](https://scikit-learn.org/
 
 ## Submission scope
 
-Give the `code/` folder, `requirements.txt` and `outputs/predictions/predictions.csv` to whoever assembles the submission; `code/src/` must stay with `code/pipeline.py`. Given the raw data path, the code rebuilds every result. The tests and verification script can stay in `code/` to make re-running easier.
+Give the `code/` folder, `requirements.txt` and `outputs/predictions/predictions.csv` for the final submission, which the whole group assembles together; `code/src/` must stay with `code/pipeline.py`. Given the raw data path, the code rebuilds every result. The tests and verification script can stay in `code/` to make re-running easier.
 
-Do not package the raw `data/asteria_student_data/`, the original ZIP, `.venv/`, the integrated features, or per-applicant risk/holdout/SHAP files as submission data. The assignment says not to include datasets, and models can be rebuilt by the code, so the large model files are not needed. The report PDF, slide PDF, video and the final group ZIP are work for Members C–G and the whole group; none of it has been done or submitted on their behalf. Disclose AI use as the assignment requires, and have members confirm that they understand and can explain the code and analysis.
+Do not package the raw `data/asteria_student_data/`, the original ZIP, `.venv/`, the integrated features, or per-applicant risk/holdout/SHAP files as submission data. The assignment says not to include datasets, and models can be rebuilt by the code, so the large model files are not needed. The report PDF (Member E), the slides PDF (Members F and G), the video and the final group ZIP (the whole group) are not part of this technical work; none of it has been done or submitted on their behalf. Disclose AI use as the assignment requires, and have members confirm that they understand and can explain the code and analysis.
 
 ## Revision history
 

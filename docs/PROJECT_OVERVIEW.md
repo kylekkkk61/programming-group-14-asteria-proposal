@@ -34,8 +34,9 @@ The group adopted a "2 technical + 5 business and delivery" structure, so that t
 | C | Business strategy and value analysis | Working draft ready for editing |
 | D | Risk interpretation and responsible lending | Working draft ready for editing |
 | E | Technical report lead | Report body drafted (767 words); needs assembling into a PDF |
-| F | Presentation and visual design | Not started; inputs ready |
-| G | Coordination, pitch script, recording and submission | Not started; inputs ready |
+| F and G | Presentation slides, built together | Not started; inputs ready |
+
+Recording, final checks and the submission ZIP are done by the whole group together once everything is ready.
 
 Proposal milestones that still apply: business conclusions by 28 November, report draft and slides by 1 December, final report, rehearsal and recording by 4 December, and reproducibility and submission checks from 5 to 9 December.
 
@@ -128,8 +129,8 @@ The repository has five top-level folders: `docs/` (shared documents), `contribu
 | `outputs/tables/feature_dictionary.csv` | Definition of all 1,220 columns | Anyone explaining a feature |
 | `docs/revision_history.md` | What changed in each revision and why | Anyone asked about earlier numbers |
 | `README.md` | Repository front page: folders and quick links | Everyone |
-| `contributions/A_B_data_and_modelling/WORK_SUMMARY.md` | What the technical work did, how to run it, file-by-file guide | B, G |
-| `docs/AI_USAGE.md` | Record of AI use so far | E, G |
+| `contributions/A_B_data_and_modelling/WORK_SUMMARY.md` | What the technical work did, how to run it, file-by-file guide | B, All at submission |
+| `docs/AI_USAGE.md` | Record of AI use so far | E, All at submission |
 | `code/pipeline.py`, `code/src/`, `code/audit.py`, `code/tests/` | The code | A, B |
 
 ## 8. What each of us does next
@@ -139,9 +140,8 @@ The repository has five top-level folders: `docs/` (shared documents), `contribu
 | C | Add market context on digital consumer lending; check the strategy draft; agree with F and G which three or four messages lead the pitch |
 | D | Check the risk and fairness draft and the legal wording; choose one or two fairness results for the slides; prepare answers to likely board questions on fairness and errors |
 | E | Move the report body into Word, insert Figures 1–2, apply Handbook formatting, add references, re-count words (limit 1,000), complete the AI declaration with the group |
-| F | Build the slide deck from the C and D drafts and the figures, written for a non-technical board |
-| G | Write the 10–15 minute script with F, organise presenters and recording, and assemble `group_number_14.zip` (report PDF, slides PDF, code, `predictions.csv`; no datasets) |
-| All | Read this overview, make sure you can explain the approach in your own words, and review the AI declaration before it is signed |
+| F and G | Build the slide deck together from the C and D drafts and the figures, written for a non-technical board, with speaker notes for the presenters |
+| All | Read this overview and make sure you can explain the approach in your own words. Once the report and slides are ready: choose presenters, rehearse and record the 10–15 minute pitch, review and sign the AI declaration, and assemble `group_number_14.zip` together (report PDF, slides PDF, the `code/` folder with `requirements.txt`, and `predictions.csv`; no datasets) |
 
 **Sending changes.** Only the group lead uses Git. Download the repository ("Code → Download ZIP" on GitHub), edit files locally, and send the changed files back; they will be placed in your folder under `contributions/` and committed. Do not edit the numbers by hand: if a result needs to change, ask for the code to be re-run.
 
