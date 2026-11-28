@@ -2,8 +2,16 @@
 
 Members F and G build the slide deck together. Place slide drafts, speaker notes and visual assets here.
 
+| File | What it is |
+|---|---|
+| `Asteria_Pitch_Group14.pptx` | Current deck: 11 main slides (about 11 minutes) and 4 appendix slides, with draft speaker notes |
+| `Asteria_Pitch_Group14_FG_draft.pptx` | F and G's version before the revision, kept for comparison |
+
+What changed in the current deck: the story is told from Asteria's side and ends with a concrete ask; a new slide follows a typical applicant ("Alex") through the review queue; the six warning signs moved to Appendix C; the "Why trust us" points became what Asteria receives; wording that the evidence does not support was corrected; the bottom-right corner of every main slide is kept clear for the presenter's camera; navigation buttons and click animations were removed; all seven members are named on the title slide. Every number was re-checked against `outputs/`.
+
+Before recording: presenters rewrite the speaker notes in their own words and rehearse with a timer (the pitch must be 10–15 minutes). Export the PDF for submission from PowerPoint.
+
 - Charts produced by the code are in `outputs/figures/`.
 - Content comes from the C and D drafts in `contributions/`; both list claims to avoid on the slides.
-- The pitch is 10–15 minutes (strict) to a non-technical board, with the slides and the presenter visible in the recording.
 
 Recording, final checks and the submission ZIP are done by the whole group once everything is ready (see `docs/PROJECT_OVERVIEW.md`, Section 8).
