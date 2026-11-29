@@ -123,6 +123,7 @@ The repository has five top-level folders: `docs/` (shared documents), `contribu
 | `contributions/D_risk_and_responsible_lending/D_draft_risk_and_responsible_lending.md` | Risk drivers, error analysis, legal position, fairness results, deployment recommendations | D, F, G |
 | `contributions/D_risk_and_responsible_lending/D_risk_and_responsible_lending_Liyan_Zhang.docx` | Member D's own risk and responsible-lending write-up (internal alignment, not for submission) | Everyone |
 | `contributions/E_technical_report/E_draft_technical_report.md` | Report body draft, figure list, AI declaration template | E |
+| `contributions/E_technical_report/technical_report.docx` | Current technical report for submission: about 990 counted words including table, captions and text inside figures (WBS word count policy) | Everyone |
 | `docs/personal_attribute_audit.md` | Personal-attribute tests and checked legal sources | D, E |
 | `outputs/RESULTS.md` | Measured technical results | E, B |
 | `outputs/figures/` | Charts for the report and slides | E, F |
