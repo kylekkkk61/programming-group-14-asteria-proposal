@@ -39,6 +39,8 @@ python3.12 -m venv .venv
 
 More commands and details are in `contributions/A_B_data_and_modelling/WORK_SUMMARY.md`.
 
+`code/group_14_pipeline.ipynb` holds the same code as one notebook for the submission: every step from the raw tables to `predictions.csv`, the personal-attribute audit and the verification, in order, with explanations and figures. It is saved with its outputs. To re-run it, install Jupyter as well and run all cells from the `code/` folder (about 17 minutes); it writes to `code/notebook_outputs/` and checks that its predictions equal the submitted file.
+
 ## Sending changes
 
 Only the group lead uses Git. Download the repository ("Code → Download ZIP"), edit files, and send them back; they will be placed in your folder under `contributions/`. Do not edit numbers in `outputs/` by hand: if a result needs to change, ask for the code to be re-run.

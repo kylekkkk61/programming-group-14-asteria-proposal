@@ -16,3 +16,4 @@ __pycache__/
 # Superseded local results and extra reproduction runs
 _archive/
 outputs_reproduced/
+code/notebook_outputs/

@@ -133,6 +133,7 @@ The repository has five top-level folders: `docs/` (shared documents), `contribu
 | `contributions/A_B_data_and_modelling/WORK_SUMMARY.md` | What the technical work did, how to run it, file-by-file guide | B, All at submission |
 | `docs/AI_USAGE.md` | Record of AI use so far | E, All at submission |
 | `code/pipeline.py`, `code/src/`, `code/audit.py`, `code/tests/` | The code | A, B |
+| `code/group_14_pipeline.ipynb` | The same code as one executed notebook for the submission, from raw data to `predictions.csv`, with explanations and figures | Everyone |
 
 ## 8. What each of us does next
 
