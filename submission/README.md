@@ -19,8 +19,7 @@ File names must have no spaces and no personal names (Student Handbook).
 **Decisions first**
 
 1. **ID in the report header.** The Handbook asks for "your ID number in the header on every page". The report header now says "Group 14". Confirm whether the module wants the group number or student numbers.
-2. **Names on the title slide.** The Handbook says not to include names anywhere because marking is anonymous, but our title slide lists all seven members. The video will show the presenters anyway. Either keep the names for the recorded pitch and remove them from the PDF we submit, or check with the module leader.
-3. **AI-generated text in the submitted files.** The Handbook says AI-generated content included in a submission must be cited in the text, e.g. "(ChatGPT, 2026a)", and listed in the references with tool, version and date. Agree how we disclose the AI-assisted code, report edits and slide text (see `AI_DECLARATION_DRAFT.md`) before exporting the PDFs.
+2. **AI-generated text in the submitted files.** The Handbook says AI-generated content included in a submission must be cited in the text, e.g. "(ChatGPT, 2026a)", and listed in the references with tool, version and date. Agree how we disclose the AI-assisted code, report edits and slide text (see `AI_DECLARATION_DRAFT.md`) before exporting the PDFs.
 
 **Technical report (PDF)**
 
@@ -32,7 +31,7 @@ File names must have no spaces and no personal names (Student Handbook).
 **Slides (PDF)**
 
 - Open only in PowerPoint (the deck uses embedded fonts; Keynote and Google Slides replace them).
-- Apply decision 2, remove personal information (File → Info → Check for Issues → Inspect Presentation), export to PDF and check that the fonts look right in the PDF.
+- Member names are already removed (the module only wants the group). Remove personal information (File → Info → Check for Issues → Inspect Presentation), export to PDF and check that the fonts look right in the PDF.
 - Save it here as `group14_pitch_slides.pdf`.
 
 **Pitch video (separate submission)**
