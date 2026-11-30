@@ -23,6 +23,7 @@ We predict which loan applicants will have repayment difficulty and use the scor
 | Find a chart for the slides or report | `outputs/figures/` |
 | Look up what a feature means | `outputs/tables/feature_dictionary.csv` |
 | Get the submission predictions | `outputs/predictions/predictions.csv` |
+| Prepare the final submission | `submission/README.md` |
 | Run or check the code | `contributions/A_B_data_and_modelling/WORK_SUMMARY.md` |
 | See why personal attributes are excluded | `docs/personal_attribute_audit.md` |
 
@@ -39,7 +40,7 @@ python3.12 -m venv .venv
 
 More commands and details are in `contributions/A_B_data_and_modelling/WORK_SUMMARY.md`.
 
-`code/group_14_pipeline.ipynb` holds the same code as one notebook for the submission: every step from the raw tables to `predictions.csv`, the personal-attribute audit and the verification, in order, with explanations and figures. It is saved with its outputs. To re-run it, install Jupyter as well and run all cells from the `code/` folder (about 17 minutes); it writes to `code/notebook_outputs/` and checks that its predictions equal the submitted file.
+`submission/group_number_14/group_14_pipeline.ipynb` holds the same code as one notebook for the submission: every step from the raw tables to `predictions.csv`, the personal-attribute audit and the verification, in order, with explanations and figures. It is saved with its outputs. To re-run it, install Jupyter as well and run all cells from its folder (about 17 minutes); it writes to `notebook_outputs/` there and checks that its predictions equal the `predictions.csv` next to it. The submission checklist is in `submission/README.md`.
 
 ## Sending changes
 

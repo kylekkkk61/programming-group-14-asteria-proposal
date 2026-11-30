@@ -133,7 +133,7 @@ The repository has five top-level folders: `docs/` (shared documents), `contribu
 | `contributions/A_B_data_and_modelling/WORK_SUMMARY.md` | What the technical work did, how to run it, file-by-file guide | B, All at submission |
 | `docs/AI_USAGE.md` | Record of AI use so far | E, All at submission |
 | `code/pipeline.py`, `code/src/`, `code/audit.py`, `code/tests/` | The code | A, B |
-| `code/group_14_pipeline.ipynb` | The same code as one executed notebook for the submission, from raw data to `predictions.csv`, with explanations and figures | Everyone |
+| `submission/` | The submission package: `group_number_14/` holds exactly what goes into the zip (the executed notebook, `requirements.txt`, `predictions.csv`, and the report and slides PDFs once exported); `README.md` is the checklist and `AI_DECLARATION_DRAFT.md` the declaration draft | Everyone |
 
 ## 8. What each of us does next
 
@@ -143,7 +143,7 @@ The repository has five top-level folders: `docs/` (shared documents), `contribu
 | D | Check the risk and fairness draft and the legal wording; choose one or two fairness results for the slides; prepare answers to likely board questions on fairness and errors |
 | E | Move the report body into Word, insert Figures 1–2, apply Handbook formatting, add references, re-count words (limit 1,000), complete the AI declaration with the group |
 | F and G | Build the slide deck together from the C and D drafts and the figures, written for a non-technical board, with speaker notes for the presenters |
-| All | Read this overview and make sure you can explain the approach in your own words. Once the report and slides are ready: choose presenters, rehearse and record the 10–15 minute pitch, review and sign the AI declaration, and assemble `group_number_14.zip` together (report PDF, slides PDF, the `code/` folder with `requirements.txt`, and `predictions.csv`; no datasets) |
+| All | Read this overview and make sure you can explain the approach in your own words. Once the report and slides are ready: choose presenters, rehearse and record the 10–15 minute pitch, review and sign the AI declaration, and assemble `group_number_14.zip` together from `submission/group_number_14/` following `submission/README.md` (report PDF, slides PDF, the notebook with `requirements.txt`, and `predictions.csv`; no datasets) |
 
 **Sending changes.** Only the group lead uses Git. Download the repository ("Code → Download ZIP" on GitHub), edit files locally, and send the changed files back; they will be placed in your folder under `contributions/` and committed. Do not edit the numbers by hand: if a result needs to change, ask for the code to be re-run.
 
