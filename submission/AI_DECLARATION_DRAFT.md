@@ -12,9 +12,10 @@ The brief requires us to state **why** we used generative AI, **what** we used i
 - *Research.* The assistant helped find and summarise legal and regulatory sources (Equality Act 2010, UK GDPR as amended by the Data (Use and Access) Act 2025, FCA CONC 5.2A and the Consumer Duty). We checked the sources cited in the report.
 - *Technical report.* [Member E: describe how the first draft was written.] The assistant checked every number in the report against the code outputs, corrected inaccurate statements, and shortened the text to meet the 1,000-word limit under the WBS word count policy.
 - *Slides and pitch.* [Members F and G: name the tool used for the first draft of the slides.] The assistant revised the storyline, slide wording and speaker notes, added the review-queue and "Why us" slides, and checked all figures against the results. [A member]'s editorial redesign of the layout was then adjusted for legibility.
-- *Business strategy and risk analysis.* [Members C and D: describe any AI use in your write-ups.]
+- *Business strategy (Member C).* ChatGPT helped locate relevant FCA publications, summarise and organise background material, and, after peer feedback, revise the wording and structure of the existing draft and check formatting and referencing. The business analysis and arguments are the member's own. This write-up was used internally to shape the pitch; it is not itself part of the submission.
+- *Risk and responsible lending (Member D).* [Member D: describe any AI use in your write-up.]
 
-**Which.** The OpenAI Codex desktop app, across several sessions that used more than one underlying model, including claude-opus-5-5 for the later revisions of the slides, report and notebook. [Confirm the other model names from the session records.] [Members: add any other tools, e.g. ChatGPT, Gemini or Claude, with the version and dates used.]
+**Which.** The OpenAI Codex desktop app, across several sessions that used more than one underlying model, including claude-opus-5-5 for the later revisions of the slides, report and notebook. [Confirm the other model names from the session records.] OpenAI ChatGPT (Member C, business strategy). [Other members: add any other tools, with the version and dates used.]
 
 **Generated content used directly in the submission.**
 
@@ -25,6 +26,14 @@ The brief requires us to state **why** we used generative AI, **what** we used i
 - Figures: produced by the AI-written code from the supplied data.
 
 **Ownership.** We have reviewed all AI-assisted material, checked its accuracy, and can explain and defend the approach, the code and the results. We have kept the AI session records.
+
+## Member statements as received
+
+Kept word for word so the group can check the final declaration against them.
+
+**Member C (business strategy), from `C_business_strategy_Weijie_Li.docx`:**
+
+> I confirm that the original business analysis and critical arguments in my Member C contribution are my own work. I used OpenAI’s ChatGPT to help locate relevant Financial Conduct Authority (FCA) publications, summarise and organise background materials, and, following peer feedback, revise the wording and organisation of my existing draft and check formatting and referencing consistency. AI-assisted wording and organisational revisions retained in the final report appear in the opening recommendation, Sections 1–5, and Appendices A and B. I am responsible for checking the primary sources and the accuracy of the final report. I retain full intellectual ownership of, and responsibility for, my work.
 
 ## Notes for completing it
 

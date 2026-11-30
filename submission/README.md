@@ -18,12 +18,12 @@ File names must have no spaces and no personal names (Student Handbook).
 
 **Decisions first**
 
-1. **ID in the report header.** The Handbook asks for "your ID number in the header on every page". The report header now says "Group 14". Confirm whether the module wants the group number or student numbers.
-2. **AI-generated text in the submitted files.** The Handbook says AI-generated content included in a submission must be cited in the text, e.g. "(ChatGPT, 2026a)", and listed in the references with tool, version and date. Agree how we disclose the AI-assisted code, report edits and slide text (see `AI_DECLARATION_DRAFT.md`) before exporting the PDFs.
+1. **AI-generated text in the submitted files.** The Handbook says AI-generated content included in a submission must be cited in the text, e.g. "(ChatGPT, 2026a)", and listed in the references with tool, version and date. Agree how we disclose the AI-assisted code, report edits and slide text (see `AI_DECLARATION_DRAFT.md`) before exporting the PDFs.
 
 **Technical report (PDF)**
 
 - Open the docx in Word, check page breaks, and remove personal information (File → Info → Inspect Document).
+- The header shows the group only ("Group 14"), as the module requires; no names or student numbers.
 - Formatting is already A4, Arial 11pt, 1.5 spacing, 2.54 cm margins, page numbers centred in the footer, Harvard references.
 - Word count to declare: **990**. The WBS policy counts tables, figures, charts and their captions, so this includes the title, headings, body, captions, Table 1 and the words inside Figures 1 and 2. The reference list is excluded.
 - Export to PDF from Word and save it here as `group14_technical_report.pdf`.
