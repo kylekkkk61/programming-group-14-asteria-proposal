@@ -41,7 +41,7 @@ File names must have no spaces and no personal names (Student Handbook).
 
 **AI declaration**
 
-- Completed on the automatic coversheet when the zip is uploaded: tick "AI used" and describe which tool, why, what for, and where generated content is used. Draft: `AI_DECLARATION_DRAFT.md`.
+- Completed on the automatic coversheet when the zip is uploaded: tick "AI used" and paste the group declaration from `AI_DECLARATION_DRAFT.md` (one statement for the whole submission).
 
 **Final checks before upload**
 
