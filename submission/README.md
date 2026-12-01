@@ -18,7 +18,8 @@ File names must have no spaces and no personal names (Student Handbook).
 
 **Decisions first**
 
-1. **AI-generated text in the submitted files.** The Handbook says AI-generated content included in a submission must be cited in the text, e.g. "(ChatGPT, 2026a)", and listed in the references with tool, version and date. Agree how we disclose the AI-assisted code, report edits and slide text (see `AI_DECLARATION_DRAFT.md`) before exporting the PDFs.
+1. **AI-written text and code (WBS policy).** Section 6.4 of the Assessment Success Toolkit says that even where AI is permitted it should not be used to generate text for the assignment, that no marks are awarded for text written by AI, and that students should check with the module leader before using AI to write code. Decide how the report, slides and notebook meet this before exporting the PDFs.
+2. **AI-generated text in the submitted files.** The Handbook says AI-generated content included in a submission must be cited in the text, e.g. "(ChatGPT, 2026a)", and listed in the references with tool, version and date. Agree how we disclose the AI-assisted code, report edits and slide text (see `AI_DECLARATION_DRAFT.md`) before exporting the PDFs.
 
 **Technical report (PDF)**
 
@@ -48,6 +49,29 @@ File names must have no spaces and no personal names (Student Handbook).
 - The zip contains exactly the five files above: no datasets, no `notebook_outputs/` folder, no `.DS_Store`.
 - It is under 10 MB.
 - After uploading, open the submitted file from the submission page and scroll through it to confirm it is the right version.
+
+## Rules checked in the Student Handbook and the module page (1 December 2026)
+
+**Submission (Group Assignment, 20% of the module).** Upload one ZIP file, under 50 MB, before **Thursday 10 December 2026, 12:00:00 UK time**. One agreed member submits; after that, nobody else in the group can submit. The submitter confirms the academic integrity declaration and "I declare that this work is being submitted on behalf of my group and is all our own, except where I have stated otherwise." A submission can be retracted and replaced before the deadline, not after.
+
+**Coversheet fields** (generated automatically and attached to the front of the submission):
+
+| Field | What to enter |
+|---|---|
+| Word Count | 990 (report: everything except the reference list, including Table 1, captions and words inside the figures) |
+| Number of Pages | The page count of the exported report PDF |
+| Question Attempted | Repayment Difficulty Prediction: Digital Lending Platform |
+| Generative AI used? | Yes, then paste the declaration from `AI_DECLARATION_DRAFT.md` |
+
+**Video Submission.** A separate item on the module's Assessment page with the same deadline (10 December, 12:00). Upload a video file under 10,000 MB.
+
+**Peer Assessment.** Opens 10 December 12:00 and closes **17 December 2026, 12:00**. It changes 20% of each member's group mark, so every member must complete it.
+
+**Late work.** 5 marks are deducted for each 24 hours late; group work is not eligible for extensions.
+
+**Marking criteria used for this assignment.** Comprehension, Analysis, Critical Evaluation, Technical Capability and Presentation Skills. The module brief also confirms that a .py or .ipynb file is submitted without the data.
+
+**Sources.** All external sources must be acknowledged (Harvard style). The report has a reference list; the slides now cite their sources and end with a References slide; the notebook cites the methods and laws it names and ends with a reference list.
 
 ## Building the zip
 
