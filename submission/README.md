@@ -18,8 +18,8 @@ File names must have no spaces and no personal names (Student Handbook).
 
 **Decisions first**
 
-1. **AI-written text and code (WBS policy).** Section 6.4 of the Assessment Success Toolkit says that even where AI is permitted it should not be used to generate text for the assignment, that no marks are awarded for text written by AI, and that students should check with the module leader before using AI to write code. Decide how the report, slides and notebook meet this before exporting the PDFs.
-2. **AI-generated text in the submitted files.** The Handbook says AI-generated content included in a submission must be cited in the text, e.g. "(ChatGPT, 2026a)", and listed in the references with tool, version and date. Agree how we disclose the AI-assisted code, report edits and slide text (see `AI_DECLARATION_DRAFT.md`) before exporting the PDFs.
+1. **AI-written code (WBS policy).** Section 6.4 of the Assessment Success Toolkit asks students to check with the module leader before using AI to write code. Confirm that the declared AI-written notebook is acceptable.
+2. **Report and slide text.** Decided: the group rewrites the report, slide text and speaker notes in its own words; AI is used only for feedback and checking, as the declaration states. No in-text AI citations are needed once no AI-generated wording remains.
 
 **Technical report (PDF)**
 
