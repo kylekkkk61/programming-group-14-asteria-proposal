@@ -26,7 +26,7 @@ File names must have no spaces and no personal names (Student Handbook).
 - Open the docx in Word, check page breaks, and remove personal information (File → Info → Inspect Document).
 - The header shows the group only ("Group 14"), as the module requires; no names or student numbers.
 - Formatting is already A4, Arial 11pt, 1.5 spacing, 2.54 cm margins, page numbers centred in the footer, Harvard references.
-- Word count to declare: **990**. The WBS policy counts tables, figures, charts and their captions, so this includes the title, headings, body, captions, Table 1 and the words inside Figures 1 and 2. The reference list is excluded.
+- Word count to declare: **980** (Word counts 934 words before the reference list, plus 46 words inside Figure 1). The WBS policy counts tables, figures, charts and their captions, so this includes the title, headings, body, captions, Table 1 and the words inside Figure 1. The reference list and appendices are excluded. Recount after the group rewrite.
 - Export to PDF from Word and save it here as `group14_technical_report.pdf`.
 
 **Slides (PDF)**
@@ -58,7 +58,7 @@ File names must have no spaces and no personal names (Student Handbook).
 
 | Field | What to enter |
 |---|---|
-| Word Count | 990 (report: everything except the reference list, including Table 1, captions and words inside the figures) |
+| Word Count | 980 (report: everything before the reference list, including Table 1, captions and words inside Figure 1) |
 | Number of Pages | The page count of the exported report PDF |
 | Question Attempted | Repayment Difficulty Prediction: Digital Lending Platform |
 | Generative AI used? | Yes, then paste the declaration from `AI_DECLARATION_DRAFT.md` |
