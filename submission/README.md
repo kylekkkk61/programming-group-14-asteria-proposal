@@ -9,10 +9,19 @@ Everything inside `group_number_14/` goes into the zip; everything else in this 
 | `group_14_pipeline.ipynb` | Ready | All code in order, executed, with explanations and figures; reproduces `predictions.csv` exactly |
 | `requirements.txt` | Ready | Pinned package versions for the notebook |
 | `predictions.csv` | Ready | Copy of `outputs/predictions/predictions.csv` (3,000 rows; columns `SK_ID_CURR`, `TARGET`; same order as the template) |
-| `group14_technical_report.pdf` | **To do** | Export from `contributions/E_technical_report/technical_report.docx` in Word |
-| `group14_pitch_slides.pdf` | **To do** | Export from `contributions/F_G_presentation/Asteria_Pitch_Group14.pptx` in PowerPoint |
+| `group14_technical_report.pdf` | Exported 2 Dec (pre-rewrite) | Word export of `contributions/E_technical_report/technical_report.docx`; re-export after the group rewrite |
+| `group14_pitch_slides.pdf` | Exported 2 Dec (pre-rewrite) | PowerPoint export of `contributions/F_G_presentation/Asteria_Pitch_Group14.pptx`; re-export after the group rewrite |
 
 File names must have no spaces and no personal names (Student Handbook).
+
+All five files were checked against each other and against `outputs/` on 2 December: every number in the report, slides and notebook matches the saved results, the notebook was re-run from the raw data and reproduces `predictions.csv` byte for byte, and no file contains member names.
+
+**Build the zip** (from this folder; leaves out the notebook's local output folder and macOS metadata):
+
+```bash
+zip -r -X group_number_14.zip group_number_14 -x 'group_number_14/notebook_outputs/*' '*.DS_Store'
+unzip -l group_number_14.zip   # expect exactly the five files above, about 1.3 MB
+```
 
 ## Remaining tasks
 
@@ -27,13 +36,13 @@ File names must have no spaces and no personal names (Student Handbook).
 - The header shows the group only ("Group 14"), as the module requires; no names or student numbers.
 - Formatting is already A4, Arial 11pt, 1.5 spacing, 2.54 cm margins, page numbers centred in the footer, Harvard references.
 - Word count to declare: **983** (Word counts 938 words before the reference list, plus 45 words inside Figure 1). The WBS policy counts tables, figures, charts and their captions, so this includes the title, headings, body, captions, Table 1 and the words inside Figure 1. The reference list and appendices are excluded. Recount after the group rewrite.
-- Export to PDF from Word and save it here as `group14_technical_report.pdf`.
+- Export to PDF from Word (File → Save As → PDF, "Best for printing", which converts locally) and save it here as `group14_technical_report.pdf`, replacing the current export.
 
 **Slides (PDF)**
 
 - Open only in PowerPoint (the deck uses embedded fonts; Keynote and Google Slides replace them).
 - Member names are already removed (the module only wants the group). Remove personal information (File → Info → Check for Issues → Inspect Presentation), export to PDF and check that the fonts look right in the PDF.
-- Save it here as `group14_pitch_slides.pdf`.
+- Export with File → Export → PDF, "Best for printing", and save it here as `group14_pitch_slides.pdf`, replacing the current export.
 
 **Pitch video (separate submission)**
 
