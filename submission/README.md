@@ -9,10 +9,12 @@ Everything inside `group_number_14/` goes into the zip; everything else in this 
 | `group_14_pipeline.ipynb` | Ready | All code in order, executed, with explanations and figures; reproduces `predictions.csv` exactly |
 | `requirements.txt` | Ready | Pinned package versions for the notebook |
 | `predictions.csv` | Ready | Copy of `outputs/predictions/predictions.csv` (3,000 rows; columns `SK_ID_CURR`, `TARGET`; same order as the template) |
-| `group14_technical_report.pdf` | Exported 2 Dec (pre-rewrite) | Word export of `contributions/E_technical_report/technical_report.docx`; re-export after the group rewrite |
-| `group14_pitch_slides.pdf` | Exported 2 Dec (pre-rewrite) | PowerPoint export of `contributions/F_G_presentation/Asteria_Pitch_Group14.pptx`; re-export after the group rewrite |
+| `group14_technical_report.pdf` | Exported 2 Dec (pre-rewrite) | Word export of `editable/group14_technical_report.docx`; re-export after the group rewrite |
+| `group14_pitch_slides.pdf` | Exported 2 Dec (pre-rewrite) | PowerPoint export of `editable/group14_pitch_slides.pptx`; re-export after the group rewrite |
 
 File names must have no spaces and no personal names (Student Handbook).
+
+**Editable files.** `editable/` holds the Word report and the PowerPoint deck behind the two PDFs. Edit these copies, then export them again as PDFs into `group_number_14/`. They stay outside `group_number_14/`, so they are not included in the zip.
 
 All five files were checked against each other and against `outputs/` on 2 December: every number in the report, slides and notebook matches the saved results, the notebook was re-run from the raw data and reproduces `predictions.csv` byte for byte, and no file contains member names.
 
