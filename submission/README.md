@@ -9,14 +9,14 @@ Everything inside `group_number_14/` goes into the zip; everything else in this 
 | `group_14_pipeline.ipynb` | Ready | All code in order, executed, with explanations and figures; reproduces `predictions.csv` exactly |
 | `requirements.txt` | Ready | Pinned package versions for the notebook |
 | `predictions.csv` | Ready | Copy of `outputs/predictions/predictions.csv` (3,000 rows; columns `SK_ID_CURR`, `TARGET`; same order as the template) |
-| `group14_technical_report.pdf` | Exported 2 Dec (pre-rewrite) | Word export of `editable/group14_technical_report.docx`; re-export after the group rewrite |
+| `group14_technical_report.pdf` | Exported 3 Dec (group revision) | Word export of `editable/group14_technical_report.docx`; re-export after the group rewrite |
 | `group14_pitch_slides.pdf` | Exported 2 Dec (pre-rewrite) | PowerPoint export of `editable/group14_pitch_slides.pptx`; re-export after the group rewrite |
 
 File names must have no spaces and no personal names (Student Handbook).
 
 **Editable files.** `editable/` holds the Word report and the PowerPoint deck behind the two PDFs. Edit these copies, then export them again as PDFs into `group_number_14/`. They stay outside `group_number_14/`, so they are not included in the zip.
 
-All five files were checked against each other and against `outputs/` on 2 December: every number in the report, slides and notebook matches the saved results, the notebook was re-run from the raw data and reproduces `predictions.csv` byte for byte, and no file contains member names.
+All five files were checked against each other and against `outputs/` on 2–3 December: every number in the report, slides and notebook matches the saved results, the notebook was re-run from the raw data and reproduces `predictions.csv` byte for byte, and no file contains member names.
 
 **Build the zip** (from this folder; leaves out the notebook's local output folder and macOS metadata):
 
@@ -37,7 +37,7 @@ unzip -l group_number_14.zip   # expect exactly the five files above, about 1.3 
 - Open the docx in Word, check page breaks, and remove personal information (File → Info → Inspect Document).
 - The header shows the group only ("Group 14"), as the module requires; no names or student numbers.
 - Formatting is already A4, Arial 11pt, 1.5 spacing, 2.54 cm margins, page numbers centred in the footer, Harvard references.
-- Word count to declare: **983** (Word counts 938 words before the reference list, plus 45 words inside Figure 1). The WBS policy counts tables, figures, charts and their captions, so this includes the title, headings, body, captions, Table 1 and the words inside Figure 1. The reference list and appendices are excluded. Recount after the group rewrite.
+- Word count to declare: **969** (Word counts 924 words before the reference list, plus 45 words inside Figure 1). The WBS policy counts tables, figures, charts and their captions, so this includes the title, headings, body, captions, Table 1 and the words inside Figure 1. The reference list and appendices are excluded. Recount after the group rewrite.
 - Export to PDF from Word (File → Save As → PDF, "Best for printing", which converts locally) and save it here as `group14_technical_report.pdf`, replacing the current export.
 
 **Slides (PDF)**
@@ -69,7 +69,7 @@ unzip -l group_number_14.zip   # expect exactly the five files above, about 1.3 
 
 | Field | What to enter |
 |---|---|
-| Word Count | 983 (report: everything before the reference list, including Table 1, captions and words inside Figure 1) |
+| Word Count | 969 (report: everything before the reference list, including Table 1, captions and words inside Figure 1) |
 | Number of Pages | The page count of the exported report PDF |
 | Question Attempted | Repayment Difficulty Prediction: Digital Lending Platform |
 | Generative AI used? | Yes, then paste the declaration from `AI_DECLARATION_DRAFT.md` |
