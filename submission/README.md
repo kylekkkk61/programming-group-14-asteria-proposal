@@ -1,6 +1,6 @@
 # Submission package
 
-Everything inside `group_number_14/` goes into the zip; everything else in this folder is for us. The brief asks for the project report (PDF), the presentation slides (PDF), the Python code and `predictions.csv` in one folder, zipped as `group_number_14.zip`, with no datasets. One member submits for the group before **Thursday 10 December 2026, 12:00 UK time**. The pitch video is submitted separately; instructions will be announced.
+Everything inside `group_number_14/` goes into the zip; everything else in this folder is for us. The brief asks for the project report (PDF), the presentation slides (PDF), the Python code and `predictions.csv` in one folder, zipped as `group_number_14.zip`, with no datasets. One member submits for the group before **Thursday 10 December 2026, 12:00 UK time**. The pitch video is submitted separately: `group_number_14_pitch_video.mp4` in this folder (13 min 16 s, 1280×720, 34 MB; kept out of git and out of the zip).
 
 ## Contents of the zip
 
