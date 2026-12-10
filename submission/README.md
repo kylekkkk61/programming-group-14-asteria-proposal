@@ -30,7 +30,7 @@ unzip -l group_number_14.zip   # expect exactly the five files above, about 1.3 
 **Decisions first**
 
 1. **AI-written code (WBS policy).** Section 6.4 of the Assessment Success Toolkit asks students to check with the module leader before using AI to write code. Confirm that the declared AI-written notebook is acceptable.
-2. **Report and slide text.** Decided: the group rewrites the report, slide text and speaker notes in its own words; AI is used only for feedback and checking, as the declaration states. No in-text AI citations are needed once no AI-generated wording remains.
+2. **Report and slide text.** Done: the report text is the group's own; the slide text and speaker script were developed with AI assistance and then reviewed, edited and presented by the group, as the final declaration in `AI_DECLARATION_DRAFT.md` states.
 
 **Technical report (PDF)**
 
